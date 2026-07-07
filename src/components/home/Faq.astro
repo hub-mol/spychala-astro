@@ -1,0 +1,164 @@
+---
+import Arrow from "../Arrow.astro"
+import site from "../../data/site.json"
+
+// TODO(content): these can move into a `faq` content collection later.
+const faqs = [
+  {
+    q: "Jakie masz doświadczenie?",
+    a: "Fotografuję od 7 lat. Na swoim koncie mam współprace z rodzinami, parami, nowożeńcami, jak również z organizatorami wydarzeń takich jak Źródło Festiwal Pieśni Serca czy Racłacamp. Odnajduję się w wielu sytuacjach i zawsze ze zdjęciami, które warto pokazać.",
+  },
+  {
+    q: "Gdzie wykonujesz zlecenia?",
+    a: "Najczęściej w Łodzi i okolicach, ale jeśli masz wizję to dojadę do Ciebie, do różnych zakątków Polski oraz dalej. Często podróżuję, czy to w góry czy do Budapesztu. Aparat zawsze mam przy sobie.",
+  },
+  {
+    q: "Jakiego sprzętu używasz na sesji fotograficznej?",
+    a: "Mam w arsenale Canona, aparaty analogowe, stare i nowe. Ale serio, sprzęt to tylko narzędzie. Najważniejsze jest światło, chwila i nasza współpraca!",
+  },
+  {
+    q: "Czy mogę użyć/opublikować zdjęcia z sesji?",
+    a: "Jasne, zdjęcia z sesji są Twoje. Możesz publikować je gdzie chcesz: na Instagramie, w portfolio, na LinkedIn, czy powiesić na ścianie. Cieszy mnie, kiedy moje zdjęcia żyją dalej.",
+  },
+  {
+    q: "Czy publikujesz wszystkie zdjęcia z prywatnych sesji?",
+    html: 'Szanuję prywatność, pokazuję tylko to, co wspólnie uzgodnimy. Twoja historia, Twoje granice – zawsze. <a href="/portfolio" class="text-link">Moje portfolio</a> to prace zadowolonych klientów którzy wyrazili zgodę na publikacje.',
+  },
+  {
+    q: "Co jeśli nie umiem pozować do zdjęć?",
+    a: "Podczas sesji zdjęciowej zawsze dostosowuję tempo pracy do Twoich potrzeb. Pozowanie podczas sesji prowadzę na bieżąco tak, aby było komfortowe i przyniosło oczekiwane rezultaty!",
+  },
+  {
+    q: "Gdzie zrobimy sesję zdjęciową w Łodzi?",
+    a: "Zapraszam do mojej prywatnej przestrzeni na Julianowie w Łodzi, gdzie realizuję sesje portretowe, kobiece, rodzinne i kreatywne. Do dyspozycji jest również ogród z gotowymi aranżacjami. Jeśli do konkretnego projektu moja przestrzeń nie będzie odpowiednia, zaproponuję sesję zdjęciową w wynajętym studiu lub innej lokalizacji w Łodzi.",
+  },
+]
+---
+
+<section id="faq" class="faq">
+  <div class="faq-inner">
+    <h2 data-animate>FAQ</h2>
+    <ul class="faq-list" data-faq>
+      {
+        faqs.map((item) => (
+          <li class="faq-item">
+            <button class="faq-button" aria-expanded="false">
+              <h3 class="faq-heading">{item.q}</h3>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M21 12.5C21 12.6989 20.921 12.8897 20.7803 13.0303C20.6397 13.171 20.4489 13.25 20.25 13.25H12.75V20.75C12.75 20.9489 12.671 21.1397 12.5303 21.2803C12.3897 21.421 12.1989 21.5 12 21.5C11.8011 21.5 11.6103 21.421 11.4697 21.2803C11.329 21.1397 11.25 20.9489 11.25 20.75V13.25H3.75C3.55109 13.25 3.36032 13.171 3.21967 13.0303C3.07902 12.8897 3 12.6989 3 12.5C3 12.3011 3.07902 12.1103 3.21967 11.9697C3.36032 11.829 3.55109 11.75 3.75 11.75H11.25V4.25C11.25 4.05109 11.329 3.86032 11.4697 3.71967C11.6103 3.57902 11.8011 3.5 12 3.5C12.1989 3.5 12.3897 3.57902 12.5303 3.71967C12.671 3.86032 12.75 4.05109 12.75 4.25V11.75H20.25C20.4489 11.75 20.6397 11.829 20.7803 11.9697C20.921 12.1103 21 12.3011 21 12.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              {item.html ? <p class="faq-answer" set:html={item.html} /> : <p class="faq-answer">{item.a}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="faq-aside" data-animate>
+      <p class="faq-aside-text">Nie znalazłeś odpowiedzi na swoje pytanie?<br />Daj znać, chętnie pomogę!</p>
+      <a href={`mailto:${site.email}`} class="faq-mail">
+        <span>{site.email}</span>
+        <Arrow />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: var(--section-padding) var(--page-padding);
+    border-top: var(--line-thickness) solid var(--color-border);
+  }
+  .faq-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--page-padding);
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .faq-list {
+    grid-row: span 2;
+  }
+  .faq-item {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .faq-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+  .faq-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 1rem 0;
+    text-align: left;
+  }
+  .faq-heading {
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    line-height: 1.4;
+    letter-spacing: var(--ls-heading);
+    color: var(--color-heading);
+  }
+  .faq-icon {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--color-heading);
+    transition: transform 0.2s;
+  }
+  .faq-item.is-open .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-panel {
+    max-height: 0;
+    overflow: clip;
+    padding-right: 3.25rem;
+    transition: max-height 0.3s ease;
+  }
+  .faq-answer {
+    max-width: 45ch;
+    padding-bottom: 1rem;
+    text-wrap: pretty;
+  }
+  .faq-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: end;
+  }
+  .faq-aside-text {
+    max-width: var(--container-small);
+  }
+  .faq-mail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+  }
+  .faq-mail:hover {
+    color: var(--color-accent);
+  }
+
+  @media (--bp-landscape) {
+    .faq-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .faq-aside {
+      margin-top: 4rem;
+    }
+  }
+</style>

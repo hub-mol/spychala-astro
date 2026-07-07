@@ -1,0 +1,32 @@
+title: Sesja analogowa
+order: 4
+subtitle: Bo analog ma duszę i daje zdjęciom wyjątkowy klimat – wspólnie stworzymy coś, co będzie zachwycać i inspirować.
+ctaLabel: Umów się na sesję analogową
+cardImage: oferta-analogowa
+examples: [wiedzmy-06, wiedzmy-07, czaszka-10, czaszka-11]
+packages:
+  - name: mały obrazek
+    price: od 650zł studio lub plener
+    items:
+      - kadr klasyczny 24x36mm
+      - sesja 60-90 minut
+      - do 30 zdjęć, które wrzucisz bez obrabiania na swojego insta
+  - name: duży obrazek
+    price: od 750zł studio lub plener
+    items:
+      - kadr kwadratowy średnioformatowy 60x60mm
+      - sesja 60-90 minut
+      - do 30 zdjęć w wyższej jakości, także do druku
+  - name: "dodatki do sesji analogowej:"
+    items:
+      - Dodatkowa rolka filmu – 200zł/rolka
+      - Odbitka na barycie – 100zł/rolka
+      - Odbitka na papierze barytowym możliwa do wykonania ze zdjęcia wykonanego na filmie czarno białym.
+common:
+  title: "dla każdej sesji analogowej:"
+  items:
+    - Wspólny wybór filmu pasującego do Twojej koncepcji
+    - Używam profesjonalnych filmów typu Kodak Portra, Ektar, Cinestill, Lomography lub Ilford
+    - Darmowa konsultacja przed sesją – pogadamy, doradzę, stworzymy moodboard.
+    - Pomoc przy ułożeniu ciała i pozowaniu zgodnie z Twoimi potrzebami
+    - Praca 1 na 1 z fotografką

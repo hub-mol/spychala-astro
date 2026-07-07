@@ -1,0 +1,33 @@
+---
+interface Props {
+  /** Render the larger 3rem boxed variant (used on the Portfolio heading). */
+  big?: boolean
+}
+const { big = false } = Astro.props
+---
+
+<span class:list={["arrow", big && "is-big"]} aria-hidden="true">
+  <svg viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M1.33806 16.3354L0.840088 15.8375L15.6493 1.02828H3.11343V0.335449H16.8401V14.0621H16.1256L16.1473 1.52625L1.33806 16.3354Z"
+      fill="currentColor"></path>
+  </svg>
+</span>
+
+<style>
+  .arrow {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+  }
+  .arrow.is-big {
+    display: flex;
+    place-content: center;
+    width: 3rem;
+    height: 3rem;
+  }
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+</style>

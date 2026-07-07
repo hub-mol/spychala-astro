@@ -1,0 +1,30 @@
+title: Sesja portretowa
+order: 1
+subtitle: Każda sesja to dla mnie nowe wyzwanie i przygoda. Chcę poprzez zdjęcia uwieczniać wasze unikalne historie i odpowiadać na wasze potrzeby.
+ctaLabel: Umów się na sesję portretową
+cardImage: oferta-portretowa
+examples: [wiedzmy-01, wiedzmy-03, wiedzmy-05, czaszka-08]
+packages:
+  - name: mini
+    price: od 370zł plener +100zł studio
+    items:
+      - sesja 50 minut
+      - 5 obrobionych zdjęć, które wybierzesz spośród wstępnie wyselekcjonowanych
+  - name: standard
+    price: od 550zł studio lub plener
+    items:
+      - sesja 60 minut
+      - 8 obrobionych zdjęć, które wybierzesz spośród wstępnie wyselekcjonowanych
+      - 8 wydruków w formacie 10×15
+  - name: super
+    price: od 700zł studio lub plener
+    items:
+      - sesja 90 minut
+      - 12 obrobionych zdjęć, które wybierzesz spośród wstępnie wyselekcjonowanych
+      - 12 wydruków w formacie 10×15 + 2 w formacie 13x18
+common:
+  title: "dla każdej sesji:"
+  items:
+    - Darmowa konsultacja przed sesją – pogadamy, doradzę, stworzymy moodboard.
+    - Pomoc przy ułożeniu ciała i pozowaniu zgodnie z Twoimi potrzebami
+    - Praca 1 na 1 z fotografką dla stworzenia spokojnej i swobodnej atmosfery

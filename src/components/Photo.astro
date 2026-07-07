@@ -1,0 +1,60 @@
+---
+import { Image } from "astro:assets"
+import type { ImageMetadata } from "astro"
+import lqip from "../data/lqip.json"
+
+interface Props {
+  /** Imported image asset from src/assets (Astro builds the multi-res srcset). */
+  src: ImageMetadata
+  alt: string
+  widths?: number[]
+  sizes?: string
+  loading?: "eager" | "lazy"
+  fetchpriority?: "high" | "auto"
+  class?: string
+}
+
+const { src, alt, widths = [400, 800, 1200], sizes = "100vw", loading = "lazy", fetchpriority, class: className } =
+  Astro.props
+
+// LQIP map is keyed by the clean output filename ("slug.avif"). Astro hashes the
+// built asset to "slug.HASH.avif", so recover the slug from the basename.
+const slug = (src.src.split("/").pop() ?? "").split(".")[0]
+const placeholder = (lqip as Record<string, string>)[`${slug}.avif`] ?? null
+---
+
+<div
+  class:list={["photo", className]}
+  style={placeholder ? `background-image:url(${placeholder})` : undefined}
+>
+  <Image
+    class="photo-img"
+    src={src}
+    alt={alt}
+    widths={widths}
+    sizes={sizes}
+    loading={loading}
+    fetchpriority={fetchpriority}
+  />
+</div>
+
+<style>
+  .photo {
+    position: relative;
+    overflow: clip;
+    background-size: cover;
+    background-position: center;
+  }
+  .photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Subtle punch the original applied globally to <img>. */
+    filter: contrast(101%) saturate(102%);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .photo-img.is-loaded {
+    opacity: 1;
+  }
+</style>

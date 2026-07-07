@@ -1,0 +1,17 @@
+# build output
+dist/
+.astro/
+
+# deps
+node_modules/
+
+# env
+.env
+.env.production
+
+# os / editor
+.DS_Store
+*.log
+
+# sharp pipeline scratch (originals live elsewhere)
+scripts/_in/

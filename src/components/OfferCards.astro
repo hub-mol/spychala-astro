@@ -1,0 +1,99 @@
+---
+import { getCollection } from "astro:content"
+import Photo from "./Photo.astro"
+import Arrow from "./Arrow.astro"
+import { assetImage } from "../utils/asset-image"
+
+interface Props {
+  heading: string
+  /** Optionally drop one offer (e.g. the current subpage) from the grid. */
+  exclude?: string
+}
+
+const { heading, exclude } = Astro.props
+const offers = (await getCollection("oferta"))
+  .filter((o) => o.id !== exclude)
+  .sort((a, b) => a.data.order - b.data.order)
+---
+
+<section class="offers">
+  <div class="offers-inner">
+    <h2 class="offers-title">{heading}</h2>
+    <div class="offers-grid">
+      {
+        offers.map((o) => {
+          const img = assetImage(o.data.cardImage)
+          return (
+            <a href={`/oferta/${o.id}`} class="card">
+              <div class="card-media reveal" data-reveal>
+                {img && <Photo src={img} alt={o.data.title} widths={[400, 800]} sizes="25vw" />}
+              </div>
+              <div class="card-foot" data-animate>
+                <h3 class="card-name">{o.data.title}</h3>
+                <Arrow />
+              </div>
+            </a>
+          )
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .offers {
+    padding: var(--section-padding) var(--page-padding);
+    border-top: var(--line-thickness) solid var(--color-border);
+  }
+  .offers-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .offers-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--page-padding);
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--color-heading);
+    transition: color 0.3s;
+  }
+  .card:hover {
+    color: var(--color-accent);
+  }
+  .card-media {
+    aspect-ratio: 3 / 4;
+    background: var(--color-border);
+  }
+  .card-media :global(.photo),
+  .card-media :global(.photo-img) {
+    height: 100%;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card-name {
+    font-size: var(--fs-h4);
+    line-height: 1.4;
+  }
+
+  @media (--bp-tablet) {
+    .offers-title {
+      text-align: center;
+    }
+    .offers-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .card-media {
+      aspect-ratio: 1;
+    }
+  }
+</style>

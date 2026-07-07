@@ -1,0 +1,135 @@
+---
+import Photo from "../Photo.astro"
+import Arrow from "../Arrow.astro"
+import zagajnik02 from "../../assets/portfolio/zagajnik-02.avif"
+import bagry01 from "../../assets/portfolio/bagry-01.avif"
+import zagajnik08 from "../../assets/portfolio/zagajnik-08.avif"
+import bagry03 from "../../assets/portfolio/bagry-03.avif"
+import czaszka08 from "../../assets/portfolio/czaszka-08.avif"
+import film01 from "../../assets/portfolio/film-portraits-01.avif"
+
+// Scattered collage. `pos` drives the absolute placement (see CSS), `full` is
+// the public P3 file opened in the lightbox, `px/py` the parallax drift.
+const shots = [
+  { pos: 6, img: zagajnik02, full: "/images/p3/zagajnik-02.avif", w: 1067, h: 1600, px: 2, py: 2.5 },
+  { pos: 1, img: bagry01, full: "/images/p3/bagry-01.avif", w: 1067, h: 1600, px: 4, py: -3 },
+  { pos: 5, img: zagajnik08, full: "/images/p3/zagajnik-08.avif", w: 2000, h: 1333, px: -1, py: -2 },
+  { pos: 3, img: bagry03, full: "/images/p3/bagry-03.avif", w: 1067, h: 1600, px: -2, py: 1 },
+  { pos: 7, img: czaszka08, full: "/images/p3/czaszka-08.avif", w: 1067, h: 1600, px: -1.5, py: -1.5 },
+  { pos: 2, img: film01, full: "/images/p3/film-portraits-01.avif", w: 1067, h: 1600, px: 3, py: 2 },
+]
+---
+
+<section class="portfolio">
+  <div class="portfolio-inner">
+    <a href="/portfolio" class="portfolio-head">
+      <h2>Portfolio</h2>
+      <Arrow big />
+    </a>
+    <div class="collage" data-pswp data-collage>
+      {
+        shots.map((s) => (
+          <a
+            href={s.full}
+            class={`shot is-${s.pos}`}
+            data-pswp-width={s.w}
+            data-pswp-height={s.h}
+            data-px={s.px}
+            data-py={s.py}
+            target="_blank"
+            rel="noopener"
+          >
+            <Photo src={s.img} alt="" widths={[400, 800]} sizes="30vw" />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio {
+    padding: var(--section-padding) var(--page-padding);
+    border-top: var(--line-thickness) solid var(--color-border);
+  }
+  .portfolio-inner {
+    position: relative;
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .portfolio-head {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    color: var(--color-heading);
+    transform: translate(-50%, -50%);
+  }
+  .portfolio-head h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+  }
+
+  .collage {
+    position: relative;
+    height: 100vw;
+    min-height: 25rem;
+    max-height: 40rem;
+  }
+  .shot {
+    position: absolute;
+    display: block;
+    background: var(--color-bg);
+    cursor: pointer;
+    will-change: transform;
+  }
+  .shot :global(.photo),
+  .shot :global(.photo-img) {
+    height: 100%;
+  }
+
+  .shot.is-1 { aspect-ratio: 2 / 3; width: 12%; top: 12%; left: 4%; }
+  .shot.is-2 { aspect-ratio: 2 / 3; width: 16%; bottom: 8%; right: 8%; }
+  .shot.is-3 { aspect-ratio: 2 / 3; width: 16%; bottom: 20%; left: 12%; }
+  .shot.is-5 { aspect-ratio: 3 / 2; width: 32%; top: 2%; right: 4%; }
+  .shot.is-6 { aspect-ratio: 2 / 3; width: 12%; top: 0%; left: 25%; }
+  .shot.is-7 { aspect-ratio: 2 / 3; width: 20%; bottom: 0%; right: 32%; }
+
+  @media (--bp-tablet) {
+    .shot.is-1 { width: 16%; top: 12%; left: 25%; }
+    .shot.is-2 { bottom: 12%; right: 4%; }
+    .shot.is-3 { width: 24%; bottom: 14%; left: 6%; }
+    .shot.is-5 { width: 40%; top: 4%; right: 0; }
+    .shot.is-6 { width: 18%; top: 0; left: -1%; }
+    .shot.is-7 { width: 24%; right: 24%; }
+  }
+
+  @media (--bp-landscape) {
+    .collage { min-height: auto; max-height: none; }
+    .shot.is-1 { width: 24%; top: 5%; left: 40%; }
+    .shot.is-2 { width: 24%; bottom: 0; right: 6%; }
+    .shot.is-3 { width: 24%; bottom: 2%; left: 2%; }
+    .shot.is-5 { aspect-ratio: 2 / 3; width: 24%; top: 12%; right: 0; }
+    .shot.is-6 { width: 24%; top: 10%; left: 4%; }
+    .shot.is-7 { width: 32%; bottom: 9%; right: 34%; }
+  }
+
+  @media (--bp-mobile) {
+    .collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.5rem;
+      height: 120vw;
+    }
+    .shot {
+      position: static;
+      width: auto !important;
+      inset: auto !important;
+    }
+  }
+</style>

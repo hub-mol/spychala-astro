@@ -1,0 +1,100 @@
+---
+import { Image } from "astro:assets"
+import { galleryImage } from "../utils/gallery-image"
+
+interface Props {
+  title: string
+  images: string[]
+}
+
+const { title, images } = Astro.props
+const resolved = images
+  .map((slug) => ({ slug, img: galleryImage(slug) }))
+  .filter((x): x is { slug: string; img: import("astro").ImageMetadata } => x.img !== null)
+---
+
+<li class="gallery">
+  <h2 class="gallery-title">{title}</h2>
+  <div class="gallery-scroll">
+    <div class="gallery-row" data-pswp>
+      {
+        resolved.map(({ slug, img }) => (
+          <a
+            href={`/images/p3/${slug}.avif`}
+            class="gallery-anchor"
+            data-pswp-width={img.width}
+            data-pswp-height={img.height}
+            target="_blank"
+            rel="noopener"
+          >
+            <Image class="gallery-img" src={img} alt="" widths={[300, 600]} sizes="40vw" loading="lazy" />
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</li>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: 1fr 66vw;
+    gap: var(--page-padding);
+    place-items: end start;
+  }
+  .gallery-title {
+    position: sticky;
+    top: 4rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    font-style: italic;
+    letter-spacing: var(--ls-heading);
+  }
+  .gallery-scroll {
+    width: 66vw;
+    overflow-x: auto;
+    overflow-y: clip;
+    scrollbar-width: none;
+  }
+  .gallery-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .gallery-row {
+    display: flex;
+    gap: 0.5rem;
+    height: 12rem;
+    padding-right: 3rem;
+    width: max-content;
+  }
+  .gallery-anchor {
+    flex: none;
+    height: 100%;
+    background: var(--color-border);
+    cursor: pointer;
+  }
+  .gallery-img {
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+    filter: contrast(101%) saturate(102%);
+  }
+
+  @media (--bp-landscape) {
+    .gallery {
+      grid-template-columns: 1fr;
+      place-items: start;
+    }
+    .gallery-scroll {
+      width: 100%;
+    }
+    .gallery-title {
+      position: static;
+    }
+  }
+  @media (--bp-mobile) {
+    .gallery-row {
+      height: 8rem;
+      padding-right: 1rem;
+    }
+  }
+</style>

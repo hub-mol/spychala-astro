@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content"
+import Page from "../layouts/Page.astro"
+import Gallery from "../components/Gallery.astro"
+
+const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order - b.data.order)
+---
+
+<Page title="Portfolio" description="Portfolio fotograficzne Pauliny Spychały — portrety, sesje analogowe i kreatywne z Łodzi.">
+  <section class="portfolio-page">
+    <ul class="portfolio-list">
+      {galleries.map((g) => <Gallery title={g.data.title} images={g.data.images} />)}
+    </ul>
+  </section>
+</Page>
+
+<style>
+  .portfolio-page {
+    padding: var(--section-padding) var(--page-padding);
+  }
+  .portfolio-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--section-padding);
+    max-width: var(--container-big);
+    margin-inline: auto;
+  }
+</style>

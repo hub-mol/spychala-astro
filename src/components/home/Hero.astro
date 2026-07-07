@@ -1,0 +1,140 @@
+---
+import Photo from "../Photo.astro"
+import hero from "../../assets/home/hero-paulina.avif"
+
+const links = [
+  { label: "Zobacz moje prace", title: "Portfolio", href: "/portfolio" },
+  { label: "Wybierz foto sesję", title: "Oferta", href: "/#oferta" },
+  { label: "Umów się na zdjęcia", title: "Kontakt", href: "/#faq", hideLandscape: true },
+]
+---
+
+<header class="hero">
+  <div class="hero-layout">
+    <div class="hero-photo reveal" data-reveal>
+      <Photo src={hero} alt="Paulina Spychała" widths={[400, 800, 1200]} sizes="(max-width: 767px) 100vw, 25vw" loading="eager" fetchpriority="high" />
+    </div>
+
+    <h1 class="hero-intro">
+      <span data-animate>Cześć! Tu Paulina Spychała, fotografka</span>{" "}
+      <span data-animate>z <em class="italic">Łodzi</em> specjalizująca się w portretach.</span>{" "}
+      <span data-animate>Stawiam na autentyczność, <em class="italic">naturalność</em></span>{" "}
+      <span data-animate>i piękno w naszych niedoskonałościach.</span>
+    </h1>
+
+    {
+      links.map((link) => (
+        <a href={link.href} class:list={["hero-link", link.hideLandscape && "hide-landscape"]} data-animate>
+          <span class="hero-link-label">{link.label}</span>
+          <span class="hero-link-title">{link.title}</span>
+        </a>
+      ))
+    }
+  </div>
+</header>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: var(--section-padding) var(--page-padding);
+    background-image:
+      linear-gradient(180deg, #0b0c0fb3, var(--color-bg)),
+      linear-gradient(264deg, #7b7c72 20%, #7b7c7280 34%, transparent 75%),
+      url("/images/home-bg.avif");
+    background-position: 0 0, 0 0, 0%;
+    background-repeat: repeat, repeat, no-repeat;
+    background-size: auto, auto, 85%;
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 3rem var(--page-padding);
+    place-items: end start;
+    max-width: var(--container);
+    margin-inline: auto;
+    position: relative;
+  }
+
+  .hero-photo {
+    aspect-ratio: 2 / 3;
+    width: 100%;
+  }
+  .hero-photo :global(.photo),
+  .hero-photo :global(.photo-img) {
+    height: 100%;
+  }
+
+  .hero-intro {
+    grid-column: 2 / 5;
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    letter-spacing: var(--ls-heading);
+  }
+  .hero-intro span {
+    display: block;
+  }
+
+  .hero-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 10rem;
+    transition: color 0.2s ease-out;
+  }
+  .hero-link:hover {
+    color: var(--color-accent);
+  }
+  .hero-link-label {
+    color: var(--color-text);
+  }
+  .hero-link-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    letter-spacing: var(--ls-heading);
+    color: inherit;
+  }
+
+  @media (--bp-tablet) {
+    .hero-layout {
+      grid-template-columns: 0.6fr 1fr 1fr;
+      gap: 3rem 0.75rem;
+    }
+    .hero-intro {
+      grid-column: 2 / 4;
+      font-size: var(--fs-h4);
+      line-height: 1.4;
+    }
+  }
+
+  @media (--bp-landscape) {
+    .hero {
+      background: none;
+      padding-top: 0;
+    }
+    .hero-layout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+    }
+    .hero-photo {
+      max-height: 80lvh;
+      margin-bottom: -30%;
+      -webkit-mask-image: linear-gradient(#000 66%, transparent);
+      mask-image: linear-gradient(#000 66%, transparent);
+    }
+    .hero-intro {
+      width: 100%;
+    }
+    .hero-link {
+      width: 50%;
+    }
+  }
+</style>

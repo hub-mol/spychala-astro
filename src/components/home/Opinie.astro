@@ -1,0 +1,102 @@
+---
+import Photo from "../Photo.astro"
+import aleksandra from "../../assets/opinie/opinia-aleksandra.avif"
+import magdalena from "../../assets/opinie/opinia-magdalena.avif"
+import wojtek from "../../assets/portfolio/zagajnik-02.avif"
+
+const reviews = [
+  {
+    name: "Aleksandra",
+    img: aleksandra,
+    text: "Paulina przeprowadziła ze mną wspaniałą, artystyczną sesję, której efekty były zniewalające. Zadbała o każdy szczegół, stworzyła atmosferę pełną ciepła i swobody. Bardzo polecam!",
+  },
+  {
+    name: "Magdalena",
+    img: magdalena,
+    text: "Paulina jest pełna pasji i profesjonalizmu, podczas sesji nie czuć było skrępowania. Wiedziała jak pomóc przy pozowaniu. Baaardzo polecam z całego serca.",
+  },
+  {
+    name: "Wojtek",
+    img: wojtek,
+    text: "Swobodna, wręcz przyjacielska atmosfera i wspaniale spędzony czas a przy tym bardzo profesjonalne, indywidualne podejście.",
+  },
+]
+---
+
+<section id="opinie" class="opinie">
+  <div class="opinie-inner">
+    <h2>Wasze opinie</h2>
+    <ul class="opinie-list">
+      {
+        reviews.map((review, i) => (
+          <li class:list={["review", i === reviews.length - 1 && "is-last"]}>
+            <figure class="review-text">
+              <figcaption data-animate>{review.name}</figcaption>
+              <blockquote class="heading-h4" data-animate>{review.text}</blockquote>
+            </figure>
+            <div class="review-photo reveal" data-reveal>
+              <Photo src={review.img} alt="" widths={[400, 800]} sizes="(max-width: 991px) 40vw, 25vw" />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .opinie {
+    padding: var(--section-padding) var(--page-padding);
+    border-top: var(--line-thickness) solid var(--color-border);
+  }
+  .opinie-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .opinie-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+  .review {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 0.4fr 1fr;
+    gap: var(--page-padding);
+    place-items: end start;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .review.is-last {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .review-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    justify-content: space-between;
+  }
+  .review-text blockquote {
+    color: var(--color-heading);
+  }
+  .review-photo {
+    aspect-ratio: 2 / 3;
+    width: 100%;
+  }
+  .review-photo :global(.photo),
+  .review-photo :global(.photo-img) {
+    height: 100%;
+  }
+
+  @media (--bp-tablet) {
+    .opinie-list {
+      gap: 2rem;
+    }
+    .review {
+      grid-template-columns: 1.6fr 1fr;
+    }
+  }
+</style>

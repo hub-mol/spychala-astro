@@ -1,0 +1,121 @@
+---
+import Arrow from "../Arrow.astro"
+import site from "../../data/site.json"
+
+const steps = [
+  "Umawiasz sesję zdjęciową",
+  "Darmowa konsultacja kreatywna",
+  "Podpisujemy umowę",
+  "Sesja fotograficzna w studio lub w plenerze",
+  "Wybierasz swoje ulubione zdjęcia",
+  "Obrabiam i retuszuję Twoje zdjęcia",
+  "Wysyłam Ci zdjęcia cyfrowo + wydruki",
+  "Cieszysz się z Twoich nowych zdjęć!",
+]
+---
+
+<section id="proces" class="proces">
+  <div class="proces-inner">
+    <h2 data-animate>Proces</h2>
+    <ol class="proces-list">
+      {
+        steps.map((step, i) => (
+          <li class="proces-item">
+            <h3 class="proces-heading">
+              <span class="proces-number">{i + 1}</span>
+              {step}
+            </h3>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="proces-aside" data-animate>
+      <p class="proces-aside-text">
+        Tworzę sesje fotograficzne w spokojnej, swobodnej atmosferze niezależnie od tego, czy jesteś w pojedynkę, z
+        przyjaciółką, mamą czy całą ekipą. Obejrzyj moje relacje z poprzednich sesji na insta!
+      </p>
+      <a href={site.instagram} target="_blank" rel="noopener" class="proces-link">
+        <span>Instagram</span>
+        <Arrow />
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proces {
+    padding: var(--section-padding) var(--page-padding);
+    border-top: var(--line-thickness) solid var(--color-border);
+  }
+  .proces-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    gap: var(--page-padding);
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .proces-list {
+    grid-row: span 2;
+    color: var(--color-text-secondary);
+  }
+  .proces-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .proces-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+  .proces-heading {
+    display: flex;
+    align-items: flex-start;
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+    line-height: 1.4;
+    letter-spacing: var(--ls-heading);
+    color: var(--color-heading);
+    text-wrap: pretty;
+  }
+  .proces-number {
+    flex: none;
+    margin-top: 0.5em;
+    margin-right: 1.25rem;
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    line-height: 1;
+    color: var(--color-text-secondary);
+  }
+  .proces-aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: end;
+  }
+  .proces-aside-text {
+    max-width: var(--container-small);
+  }
+  .proces-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+  }
+  .proces-link:hover {
+    color: var(--color-accent);
+  }
+
+  @media (--bp-landscape) {
+    .proces-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .proces-aside {
+      margin-top: 4rem;
+    }
+  }
+</style>

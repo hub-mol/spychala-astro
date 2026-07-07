@@ -1,0 +1,132 @@
+---
+import Photo from "../Photo.astro"
+import Arrow from "../Arrow.astro"
+import portretowa from "../../assets/oferta/oferta-portretowa.avif"
+import zwierzaka from "../../assets/oferta/oferta-zwierzaka.avif"
+import pakiet from "../../assets/oferta/oferta-pakiet.avif"
+import analogowa from "../../assets/oferta/oferta-analogowa.avif"
+import site from "../../data/site.json"
+
+const cards = [
+  { title: "Sesja portretowa", href: "/oferta/sesja-portretowa", img: portretowa },
+  { title: "Sesja zwierzaka", href: "/oferta/sesja-zwierzaka", img: zwierzaka },
+  { title: "Pakiet zdjęć", href: "/oferta/pakiet-zdjec", img: pakiet },
+  { title: "Sesja analogowa", href: "/oferta/sesja-analogowa", img: analogowa },
+]
+---
+
+<section id="oferta" class="oferta">
+  <div class="oferta-inner">
+    <h2 class="oferta-title">Moja oferta</h2>
+    <div class="oferta-grid">
+      {
+        cards.map((card) => (
+          <a href={card.href} class="card">
+            <div class="card-media reveal" data-reveal>
+              <Photo src={card.img} alt={card.title} widths={[400, 800]} sizes="(max-width: 991px) 50vw, 25vw" loading="eager" />
+            </div>
+            <div class="card-foot" data-animate>
+              <h3 class="card-name">{card.title}</h3>
+              <Arrow />
+            </div>
+          </a>
+        ))
+      }
+      <div class="oferta-more" data-animate>
+        <p>Nie znalazłeś czegoś dla Siebie?<br />Daj znać, chętnie pomogę!</p>
+        <a href={site.instagram} target="_blank" rel="noopener" class="more-link">
+          <span>Instagram</span>
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .oferta {
+    padding: var(--section-padding) var(--page-padding);
+    border-top: var(--line-thickness) solid var(--color-border);
+  }
+  .oferta-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    max-width: var(--container);
+    margin-inline: auto;
+  }
+  .oferta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--page-padding);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--color-heading);
+    transition: color 0.3s;
+  }
+  .card:hover {
+    color: var(--color-accent);
+  }
+  .card-media {
+    aspect-ratio: 3 / 4;
+    background: var(--color-border);
+  }
+  .card-media :global(.photo),
+  .card-media :global(.photo-img) {
+    height: 100%;
+  }
+  .card-foot {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-right: 2px;
+  }
+  .card-name {
+    font-size: var(--fs-h4);
+    line-height: 1.4;
+  }
+
+  .oferta-more {
+    display: none;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  .more-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--fs-h4);
+  }
+  .more-link:hover {
+    color: var(--color-accent);
+  }
+
+  @media (--bp-tablet) {
+    .oferta-title {
+      text-align: center;
+    }
+    .oferta-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .card-media {
+      aspect-ratio: 1;
+    }
+  }
+
+  @media (--bp-landscape) {
+    .oferta-inner {
+      gap: 2rem;
+    }
+    .oferta-more {
+      display: flex;
+      margin-top: 4rem;
+    }
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+---
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-link">© Paulina Spychała <span data-year>2026</span></span>
+    <a href="https://www.molenda.dev/" target="_blank" rel="noopener" class="footer-link is-dev">
+      <span class="hide-landscape">Projekt i wdrożenie strony: </span>molenda.dev
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: var(--line-thickness) solid var(--color-border);
+    background: var(--color-bg);
+    padding-inline: var(--page-padding);
+  }
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2rem;
+    min-height: 3rem;
+    max-width: var(--container-big);
+    margin-inline: auto;
+  }
+  .footer-link {
+    padding-block: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: var(--fs-body);
+  }
+  .footer-link.is-dev {
+    margin-left: auto;
+  }
+  .footer-link.is-dev:hover {
+    color: var(--color-heading);
+  }
+
+  @media (--bp-landscape) {
+    .footer-link {
+      padding-block: 0.25rem;
+    }
+    .footer-link.is-dev {
+      margin-left: 0;
+    }
+  }
+  @media (--bp-mobile) {
+    .footer {
+      display: none;
+    }
+  }
+</style>

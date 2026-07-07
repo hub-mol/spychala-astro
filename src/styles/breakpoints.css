@@ -1,0 +1,6 @@
+/* Breakpoints — mirror the original Webflow tiers exactly (1:1 fidelity).
+ * tablet ≤991 · mobile-landscape ≤767 · mobile ≤479 */
+
+@custom-media --bp-tablet (max-width: 991px);
+@custom-media --bp-landscape (max-width: 767px);
+@custom-media --bp-mobile (max-width: 479px);
