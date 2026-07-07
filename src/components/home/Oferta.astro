@@ -17,13 +17,19 @@ const cards = [
 
 <section id="oferta" class="oferta">
   <div class="oferta-inner">
-    <h2 class="oferta-title">Moja oferta</h2>
+    <h2 class="oferta-title" data-animate>Moja oferta</h2>
     <div class="oferta-grid">
       {
         cards.map((card) => (
           <a href={card.href} class="card">
-            <div class="card-media reveal" data-reveal>
-              <Photo src={card.img} alt={card.title} widths={[400, 800]} sizes="(max-width: 991px) 50vw, 25vw" loading="eager" />
+            <div class="card-media reveal">
+              <Photo
+                src={card.img}
+                alt={card.title}
+                widths={[400, 800]}
+                sizes="(max-width: 991px) 50vw, 25vw"
+                loading="eager"
+              />
             </div>
             <div class="card-foot" data-animate>
               <h3 class="card-name">{card.title}</h3>

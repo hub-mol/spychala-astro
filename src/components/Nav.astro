@@ -31,7 +31,13 @@ const nav = [
       </div>
       <div class="nav-group">
         <span class="nav-group-label">Nawigacja</span>
-        {nav.map((item) => <a href={item.href} class="nav-link">{item.label}</a>)}
+        {
+          nav.map((item) => (
+            <a href={item.href} class="nav-link">
+              {item.label}
+            </a>
+          ))
+        }
       </div>
       <div class="nav-group">
         <span class="nav-group-label">Kontakt</span>
@@ -70,7 +76,9 @@ const nav = [
     pointer-events: auto;
     min-width: 7rem;
     font-size: var(--fs-body);
-    transition: opacity 0.2s, color 0.2s;
+    transition:
+      opacity 0.2s,
+      color 0.2s;
   }
   .nav-logo:hover {
     color: var(--color-heading);

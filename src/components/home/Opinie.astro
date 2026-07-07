@@ -32,9 +32,11 @@ const reviews = [
           <li class:list={["review", i === reviews.length - 1 && "is-last"]}>
             <figure class="review-text">
               <figcaption data-animate>{review.name}</figcaption>
-              <blockquote class="heading-h4" data-animate>{review.text}</blockquote>
+              <blockquote class="heading-h4" data-animate>
+                {review.text}
+              </blockquote>
             </figure>
-            <div class="review-photo reveal" data-reveal>
+            <div class="review-photo reveal">
               <Photo src={review.img} alt="" widths={[400, 800]} sizes="(max-width: 991px) 40vw, 25vw" />
             </div>
           </li>

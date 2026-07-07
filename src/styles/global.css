@@ -139,11 +139,15 @@ h6 {
   font-style: italic;
 }
 
-/* Mask wipe-up reveal. JS (animations.ts) drives --reveal 0% → 100% on scroll;
- * defaults to 100% so content is visible without JS / with reduced motion. */
+/* Mask clip reveal (the Webflow .overflow-clip effect). JS (animations.ts)
+ * animates mask-size 100% 0% → 100% 100%, wiping downward from the top edge.
+ * mask-size defaults to auto, so content is fully visible without JS / with
+ * reduced motion. */
 .reveal {
-  -webkit-mask: linear-gradient(#000, #000) no-repeat bottom / 100% var(--reveal, 100%);
-  mask: linear-gradient(#000, #000) no-repeat bottom / 100% var(--reveal, 100%);
+  -webkit-mask-image: linear-gradient(#000, #000);
+  mask-image: linear-gradient(#000, #000);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 .text-link {

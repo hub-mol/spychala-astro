@@ -18,14 +18,14 @@ const offers = (await getCollection("oferta"))
 
 <section class="offers">
   <div class="offers-inner">
-    <h2 class="offers-title">{heading}</h2>
+    <h2 class="offers-title" data-animate>{heading}</h2>
     <div class="offers-grid">
       {
         offers.map((o) => {
           const img = assetImage(o.data.cardImage)
           return (
             <a href={`/oferta/${o.id}`} class="card">
-              <div class="card-media reveal" data-reveal>
+              <div class="card-media reveal">
                 {img && <Photo src={img} alt={o.data.title} widths={[400, 800]} sizes="25vw" />}
               </div>
               <div class="card-foot" data-animate>

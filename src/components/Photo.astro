@@ -14,8 +14,15 @@ interface Props {
   class?: string
 }
 
-const { src, alt, widths = [400, 800, 1200], sizes = "100vw", loading = "lazy", fetchpriority, class: className } =
-  Astro.props
+const {
+  src,
+  alt,
+  widths = [400, 800, 1200],
+  sizes = "100vw",
+  loading = "lazy",
+  fetchpriority,
+  class: className,
+} = Astro.props
 
 // LQIP map is keyed by the clean output filename ("slug.avif"). Astro hashes the
 // built asset to "slug.HASH.avif", so recover the slug from the basename.
@@ -23,10 +30,7 @@ const slug = (src.src.split("/").pop() ?? "").split(".")[0]
 const placeholder = (lqip as Record<string, string>)[`${slug}.avif`] ?? null
 ---
 
-<div
-  class:list={["photo", className]}
-  style={placeholder ? `background-image:url(${placeholder})` : undefined}
->
+<div class:list={["photo", className]} style={placeholder ? `background-image:url(${placeholder})` : undefined}>
   <Image
     class="photo-img"
     src={src}

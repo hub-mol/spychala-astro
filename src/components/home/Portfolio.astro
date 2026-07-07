@@ -93,30 +93,110 @@ const shots = [
     height: 100%;
   }
 
-  .shot.is-1 { aspect-ratio: 2 / 3; width: 12%; top: 12%; left: 4%; }
-  .shot.is-2 { aspect-ratio: 2 / 3; width: 16%; bottom: 8%; right: 8%; }
-  .shot.is-3 { aspect-ratio: 2 / 3; width: 16%; bottom: 20%; left: 12%; }
-  .shot.is-5 { aspect-ratio: 3 / 2; width: 32%; top: 2%; right: 4%; }
-  .shot.is-6 { aspect-ratio: 2 / 3; width: 12%; top: 0%; left: 25%; }
-  .shot.is-7 { aspect-ratio: 2 / 3; width: 20%; bottom: 0%; right: 32%; }
+  .shot.is-1 {
+    aspect-ratio: 2 / 3;
+    width: 12%;
+    top: 12%;
+    left: 4%;
+  }
+  .shot.is-2 {
+    aspect-ratio: 2 / 3;
+    width: 16%;
+    bottom: 8%;
+    right: 8%;
+  }
+  .shot.is-3 {
+    aspect-ratio: 2 / 3;
+    width: 16%;
+    bottom: 20%;
+    left: 12%;
+  }
+  .shot.is-5 {
+    aspect-ratio: 3 / 2;
+    width: 32%;
+    top: 2%;
+    right: 4%;
+  }
+  .shot.is-6 {
+    aspect-ratio: 2 / 3;
+    width: 12%;
+    top: 0%;
+    left: 25%;
+  }
+  .shot.is-7 {
+    aspect-ratio: 2 / 3;
+    width: 20%;
+    bottom: 0%;
+    right: 32%;
+  }
 
   @media (--bp-tablet) {
-    .shot.is-1 { width: 16%; top: 12%; left: 25%; }
-    .shot.is-2 { bottom: 12%; right: 4%; }
-    .shot.is-3 { width: 24%; bottom: 14%; left: 6%; }
-    .shot.is-5 { width: 40%; top: 4%; right: 0; }
-    .shot.is-6 { width: 18%; top: 0; left: -1%; }
-    .shot.is-7 { width: 24%; right: 24%; }
+    .shot.is-1 {
+      width: 16%;
+      top: 12%;
+      left: 25%;
+    }
+    .shot.is-2 {
+      bottom: 12%;
+      right: 4%;
+    }
+    .shot.is-3 {
+      width: 24%;
+      bottom: 14%;
+      left: 6%;
+    }
+    .shot.is-5 {
+      width: 40%;
+      top: 4%;
+      right: 0;
+    }
+    .shot.is-6 {
+      width: 18%;
+      top: 0;
+      left: -1%;
+    }
+    .shot.is-7 {
+      width: 24%;
+      right: 24%;
+    }
   }
 
   @media (--bp-landscape) {
-    .collage { min-height: auto; max-height: none; }
-    .shot.is-1 { width: 24%; top: 5%; left: 40%; }
-    .shot.is-2 { width: 24%; bottom: 0; right: 6%; }
-    .shot.is-3 { width: 24%; bottom: 2%; left: 2%; }
-    .shot.is-5 { aspect-ratio: 2 / 3; width: 24%; top: 12%; right: 0; }
-    .shot.is-6 { width: 24%; top: 10%; left: 4%; }
-    .shot.is-7 { width: 32%; bottom: 9%; right: 34%; }
+    .collage {
+      min-height: auto;
+      max-height: none;
+    }
+    .shot.is-1 {
+      width: 24%;
+      top: 5%;
+      left: 40%;
+    }
+    .shot.is-2 {
+      width: 24%;
+      bottom: 0;
+      right: 6%;
+    }
+    .shot.is-3 {
+      width: 24%;
+      bottom: 2%;
+      left: 2%;
+    }
+    .shot.is-5 {
+      aspect-ratio: 2 / 3;
+      width: 24%;
+      top: 12%;
+      right: 0;
+    }
+    .shot.is-6 {
+      width: 24%;
+      top: 10%;
+      left: 4%;
+    }
+    .shot.is-7 {
+      width: 32%;
+      bottom: 9%;
+      right: 34%;
+    }
   }
 
   @media (--bp-mobile) {
