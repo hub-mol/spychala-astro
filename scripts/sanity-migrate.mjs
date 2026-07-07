@@ -134,6 +134,7 @@ for (const { slug, data } of await readYamlDir("oferta")) {
     subtitle: data.subtitle,
     ctaLabel: data.ctaLabel,
     cardImage: imageRef(await uploadImage(data.cardImage), data.cardImage),
+    ...(data.heroImage ? { heroImage: imageRef(await uploadImage(data.heroImage), data.heroImage) } : {}),
     examples,
     packages: (data.packages ?? []).map((p, i) => ({
       _type: "package",

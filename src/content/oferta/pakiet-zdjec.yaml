@@ -3,7 +3,8 @@ order: 3
 subtitle: Cztery pory roku, cztery historie, cztery sesje – zróbmy zdjęcia, które pokażą Cię w Twoich barwach i stylu.
 ctaLabel: Umów pakiet zdjęć
 cardImage: oferta-pakiet
-examples: [bagry-01, bagry-02, bagry-05, wiedzmy-02]
+heroImage: wiedzmy-01
+examples: [zagajnik-02, bagry-01, zagajnik-08, bagry-03, czaszka-08, film-portraits-01]
 packages:
   - name: pakiet cztery pory roku
     price: 1800zł za pakiet czterech sesji

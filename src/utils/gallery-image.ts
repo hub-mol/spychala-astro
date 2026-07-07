@@ -4,7 +4,13 @@ import type { ImageMetadata } from "astro"
 const assets = import.meta.glob<{ default: ImageMetadata }>("../assets/gallery/*.avif", { eager: true })
 
 const bySlug = Object.fromEntries(
-  Object.entries(assets).map(([path, mod]) => [path.split("/").pop()!.replace(/\.avif$/, ""), mod.default]),
+  Object.entries(assets).map(([path, mod]) => [
+    path
+      .split("/")
+      .pop()!
+      .replace(/\.avif$/, ""),
+    mod.default,
+  ]),
 )
 
 /** Resolve a gallery slug to its ImageMetadata (or null if missing). */

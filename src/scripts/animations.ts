@@ -61,7 +61,7 @@ function inView(selector: string, handler: (el: Element) => void, threshold = 0)
 }
 
 function initHero() {
-  const hero = document.querySelector(".hero")
+  const hero = document.querySelector(".hero, .oferta-hero")
   if (!hero) return
   fade(hero.querySelectorAll("[data-animate]"), 80, { duration: 0.5, stagger: 0.02 })
   clip(hero.querySelectorAll(".reveal"))
@@ -91,8 +91,14 @@ function initSectionReveals() {
     },
     0.1,
   )
-  inView(".portfolio-inner", (el) => fade(el.querySelectorAll(".portfolio-head, .shot")))
+  inView(".portfolio-inner, .przyklady-inner", (el) =>
+    fade(el.querySelectorAll(".portfolio-head, .przyklady-heading, .shot")),
+  )
   inView(".gallery", (el) => fade(el.querySelectorAll(".gallery-title, .gallery-anchor")))
+  // Pricing table on the oferta subpages: heading + CTA, then each package
+  // column staggers its rows as it scrolls in.
+  inView(".pakiety-inner", (el) => fade(el.querySelectorAll(":scope > h2, .pakiety-cta")), 0.1)
+  inView(".pakiety-list ul", (el) => fade(el.querySelectorAll("li")), 0.1)
 }
 
 function initCollageParallax() {

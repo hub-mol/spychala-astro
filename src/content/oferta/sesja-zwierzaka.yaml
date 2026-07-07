@@ -3,7 +3,8 @@ order: 2
 subtitle: Bo Twój futrzak zasługuje na więcej niż zdjęcia z telefonu – zróbmy sesję z klimatem, pełną miłością i zdjęciami które będą cieszyć oko przez lata.
 ctaLabel: Umów się na sesję zwierzaka
 cardImage: oferta-zwierzaka
-examples: [czaszka-01, czaszka-04, czaszka-05, bagry-03]
+heroImage: img-24
+examples: [zagajnik-02, bagry-01, zagajnik-08, bagry-03, czaszka-08, film-portraits-01]
 packages:
   - name: mini
     price: od 370zł plener +100zł studio

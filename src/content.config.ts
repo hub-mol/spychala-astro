@@ -28,6 +28,9 @@ const oferta = defineCollection({
     subtitle: z.string(),
     ctaLabel: z.string(),
     cardImage: z.string(),
+    /** Faded photo behind the subpage hero heading. */
+    heroImage: z.string(),
+    /** Collage slugs in DOM order; positions come from the shared layout. */
     examples: z.array(z.string()).default([]),
     packages: z
       .array(

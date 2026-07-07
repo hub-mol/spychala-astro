@@ -3,7 +3,8 @@ order: 1
 subtitle: Każda sesja to dla mnie nowe wyzwanie i przygoda. Chcę poprzez zdjęcia uwieczniać wasze unikalne historie i odpowiadać na wasze potrzeby.
 ctaLabel: Umów się na sesję portretową
 cardImage: oferta-portretowa
-examples: [wiedzmy-01, wiedzmy-03, wiedzmy-05, czaszka-08]
+heroImage: film-portraits-09
+examples: [zagajnik-02, bagry-01, zagajnik-08, bagry-03, czaszka-08, film-portraits-01]
 packages:
   - name: mini
     price: od 370zł plener +100zł studio

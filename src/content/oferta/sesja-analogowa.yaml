@@ -3,7 +3,8 @@ order: 4
 subtitle: Bo analog ma duszę i daje zdjęciom wyjątkowy klimat – wspólnie stworzymy coś, co będzie zachwycać i inspirować.
 ctaLabel: Umów się na sesję analogową
 cardImage: oferta-analogowa
-examples: [wiedzmy-06, wiedzmy-07, czaszka-10, czaszka-11]
+heroImage: film-portraits-02
+examples: [film-portraits-07, film-portraits-02, wiedzmy-06, film-portraits-03, wiedzmy-01, film-portraits-01]
 packages:
   - name: mały obrazek
     price: od 650zł studio lub plener

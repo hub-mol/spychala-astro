@@ -41,6 +41,7 @@ export const ofertaQuery = groq`
     subtitle,
     ctaLabel,
     cardImage { ${imageProjection} },
+    heroImage { ${imageProjection} },
     examples[]{ ${imageProjection} },
     packages[]{ _key, name, price, items },
     common { title, items }
@@ -81,6 +82,7 @@ export interface Oferta {
   subtitle: string
   ctaLabel: string
   cardImage: SanityImage
+  heroImage?: SanityImage
   examples: SanityImage[]
   packages: { _key: string; name: string; price?: string; items: string[] }[]
   common: { title: string; items: string[] }

@@ -2,13 +2,36 @@
 import Photo from "../Photo.astro"
 import site from "../../data/site.json"
 import gory from "../../assets/home/cta-gory.avif"
+
+interface Props {
+  /**
+   * Text-only variant (the Webflow cta_layout-portfolio): no photo and
+   * Instagram listed before Facebook, as on the original /portfolio.
+   */
+  noImage?: boolean
+}
+
+const { noImage = false } = Astro.props
+const socials = noImage
+  ? [
+      [site.instagram, "Instagram"],
+      [site.facebook, "Facebook"],
+    ]
+  : [
+      [site.facebook, "Facebook"],
+      [site.instagram, "Instagram"],
+    ]
 ---
 
-<section class="cta">
+<section class="cta" id="kontakt">
   <div class="cta-layout">
-    <div class="cta-media reveal">
-      <Photo src={gory} alt="" widths={[400, 800]} sizes="(max-width: 767px) 100vw, 40vw" />
-    </div>
+    {
+      !noImage && (
+        <div class="cta-media reveal">
+          <Photo src={gory} alt="" widths={[400, 800]} sizes="(max-width: 767px) 100vw, 40vw" />
+        </div>
+      )
+    }
     <div class="cta-text">
       <p class="cta-lead heading-h4" data-animate>
         Szanuję prywatność klientów, przejmuję się dobrostanem zwierząt, a także wybieram lokalne,
@@ -16,8 +39,13 @@ import gory from "../../assets/home/cta-gory.avif"
       </p>
       <div class="cta-links">
         <span data-animate>Umów foto sesję pełną szacunku i komfortu.</span>
-        <a href={site.facebook} target="_blank" rel="noopener" class="cta-link" data-animate>Facebook</a>
-        <a href={site.instagram} target="_blank" rel="noopener" class="cta-link" data-animate>Instagram</a>
+        {
+          socials.map(([href, label]) => (
+            <a href={href} target="_blank" rel="noopener" class="cta-link" data-animate>
+              {label}
+            </a>
+          ))
+        }
         <a href={`mailto:${site.email}`} class="cta-link" data-animate>{site.email}</a>
       </div>
     </div>

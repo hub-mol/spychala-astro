@@ -50,6 +50,13 @@ export const oferta = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: "heroImage",
+      title: "Zdjęcie w hero podstrony",
+      type: "image",
+      options: { hotspot: true, metadata: ["lqip", "palette"] },
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "examples",
       title: "Przykładowe zdjęcia",
       type: "array",
