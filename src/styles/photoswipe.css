@@ -1,0 +1,27 @@
+.pswp {
+  --pswp-bg: var(--bg);
+  --pswp-placeholder-bg: var(--bg);
+
+  --pswp-root-z-index: 100000;
+
+  --pswp-preloader-color: var(--fg);
+  --pswp-preloader-color-secondary: var(--fg);
+
+  /* defined via js:
+  --pswp-transition-duration: 333ms; */
+
+  --pswp-icon-color: var(--fg);
+  --pswp-icon-color-secondary: var(--fg);
+  --pswp-icon-stroke-color: var(--fg);
+  --pswp-icon-stroke-width: 1px;
+
+  --pswp-error-text-color: var(--pswp-icon-color);
+}
+
+.pswp__bg {
+  background: var(--pswp-bg);
+}
+
+.pswp__button--close {
+  margin-right: 0;
+}

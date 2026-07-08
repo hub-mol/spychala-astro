@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from "astro:transitions"
 import "../styles/global.css"
 import Nav from "../components/Nav.astro"
 import Footer from "../components/Footer.astro"
@@ -19,6 +18,7 @@ const pageTitle = title ? `${title} | ${site.name}` : site.title
 const pageDescription = description ?? site.description
 const ogImageUrl = new URL(ogImage ?? "/webclip.png", Astro.site).toString()
 const canonical = new URL(Astro.url.pathname, Astro.site).toString()
+const isHome = Astro.url.pathname === "/"
 ---
 
 <!doctype html>
@@ -44,12 +44,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString()
     <link rel="preload" href="/fonts/DMSans-Light.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/DMSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/Junicode.woff2" as="font" type="font/woff2" crossorigin />
-
-    <ClientRouter />
   </head>
-  <body>
+  <body class:list={[isHome ? "is-home" : "is-not-home"]}>
     <Nav />
-    <main>
+    <main class="main-wrapper">
       <slot />
     </main>
     <Footer />
@@ -57,33 +55,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString()
     <script>
       import { initNavToggle } from "../scripts/nav-toggle"
       import { initFaq } from "../scripts/faq"
-      import { initAnimations } from "../scripts/animations"
-      import { initLightbox } from "../scripts/lightbox"
       import { initAnalytics, capturePageview } from "../scripts/analytics"
 
       function boot() {
         initNavToggle()
         initFaq()
-        initAnimations()
-        initLightbox()
         initAnalytics()
         capturePageview()
         document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
           el.textContent = String(new Date().getFullYear())
         })
-        // Fade photos in once decoded (LQIP blur shows underneath until then).
-        document.querySelectorAll<HTMLImageElement>(".photo-img").forEach((img) => {
-          if (img.complete) img.classList.add("is-loaded")
-          else img.addEventListener("load", () => img.classList.add("is-loaded"), { once: true })
+
+        requestAnimationFrame(() => {
+          if (
+            document.querySelector(
+              "[data-animate], [data-collage], [data-offer-reveal], [data-list-reveal], [data-heading-reveal], [data-portfolio-reveal], [data-compare]",
+            )
+          ) {
+            import("../scripts/animations").then(({ initAnimations }) => initAnimations())
+          }
+          if (document.querySelector("[data-pswp]")) {
+            import("../scripts/lightbox").then(({ initLightbox }) => initLightbox())
+          }
         })
       }
 
-      // Run now (module scripts are deferred, so the DOM is ready) and again
-      // after each ClientRouter swap. Using a direct call for the initial run
-      // avoids the astro:page-load race where heavy imports attach the listener
-      // after the event already fired.
       boot()
-      document.addEventListener("astro:after-swap", boot)
     </script>
   </body>
 </html>

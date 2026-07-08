@@ -19,9 +19,9 @@ html {
 }
 
 body {
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-body);
   font-size: var(--fs-body);
   font-weight: var(--fw-body);
   line-height: var(--lh-body);
@@ -33,10 +33,13 @@ body {
 
 img,
 picture,
-svg,
 video {
   display: block;
   max-width: 100%;
+}
+
+svg {
+  display: block;
 }
 
 a {
@@ -68,7 +71,7 @@ h3,
 h4,
 h5,
 h6 {
-  color: var(--color-heading);
+  color: var(--fg-strong);
   font-weight: var(--fw-heading);
   letter-spacing: var(--ls-heading);
   font-feature-settings: "dlig";
@@ -76,57 +79,82 @@ h6 {
 }
 
 h1 {
-  font-family: var(--font-body);
+  font-family: var(--ff-body);
   font-size: var(--fs-h1);
   line-height: var(--lh-h1);
 }
 h2 {
-  font-family: var(--font-body);
+  font-family: var(--ff-body);
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
 }
 h3 {
-  font-family: var(--font-display);
+  font-family: var(--ff-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
 }
 h4 {
-  font-family: var(--font-display);
+  font-family: var(--ff-display);
   font-size: var(--fs-h4);
   line-height: var(--lh-h4);
 }
 h5,
 h6 {
-  font-family: var(--font-display);
+  font-family: var(--ff-display);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
 }
 h6 {
-  color: var(--color-text-muted);
-  font-weight: var(--fw-semibold);
+  color: var(--fg-subtle);
+  font-weight: var(--fw-regular);
 }
 
 /* Heading-style utilities — apply a heading look to any element (links etc.) */
 .heading-h1 {
-  font-family: var(--font-body);
+  font-family: var(--ff-body);
   font-size: var(--fs-h1);
   line-height: var(--lh-h1);
   letter-spacing: var(--ls-heading);
 }
 .heading-h2 {
-  font-family: var(--font-body);
+  font-family: var(--ff-body);
   font-size: var(--fs-h2);
   line-height: var(--lh-h2);
   letter-spacing: var(--ls-heading);
 }
 .heading-h3 {
-  font-family: var(--font-display);
+  font-family: var(--ff-display);
   font-size: var(--fs-h3);
   line-height: var(--lh-h3);
   letter-spacing: var(--ls-heading);
 }
 .heading-h4 {
-  font-family: var(--font-display);
+  font-family: var(--ff-display);
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+  letter-spacing: var(--ls-heading);
+}
+
+.heading-style-h1 {
+  font-family: var(--ff-body);
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  letter-spacing: var(--ls-heading);
+}
+.heading-style-h2 {
+  font-family: var(--ff-body);
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  letter-spacing: var(--ls-heading);
+}
+.heading-style-h3 {
+  font-family: var(--ff-display);
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+  letter-spacing: var(--ls-heading);
+}
+.heading-style-h4 {
+  font-family: var(--ff-display);
   font-size: var(--fs-h4);
   line-height: var(--lh-h4);
   letter-spacing: var(--ls-heading);
@@ -135,15 +163,63 @@ h6 {
 /* ─── Shared layout helpers ──────────────────────────────────────────────── */
 
 .italic {
-  font-family: var(--font-display);
+  font-family: var(--ff-display);
   font-style: italic;
+}
+
+.display-block {
+  display: block;
+}
+
+.text-color-primary {
+  color: var(--fg);
+}
+
+.text-color-inherit {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-animate],
+  [data-list-reveal] li,
+  [data-package-list] li,
+  [data-heading-reveal] h2,
+  [data-offer-reveal] h2,
+  .portfolio-head,
+  .gallery-title,
+  .gallery-anchor,
+  [data-collage-item] {
+    opacity: 0;
+  }
+
+  .overflow-clip {
+    mask-image: linear-gradient(to bottom, black 100%, transparent 100%);
+    mask-repeat: no-repeat;
+    mask-position: bottom center;
+    mask-size: 100% 0%;
+  }
+}
+
+.main-wrapper {
+  transition: opacity 0.2s ease;
+}
+
+[data-offer-link] {
+  transition: opacity 0.12s ease-out;
+}
+
+[data-offer-grid]:has([data-offer-link]:hover) [data-offer-link]:not(:hover),
+[data-offer-grid]:has([data-offer-link]:focus-visible) [data-offer-link]:not(:focus-visible) {
+  opacity: 0.5;
 }
 
 /* Mask clip reveal (the Webflow .overflow-clip effect). JS (animations.ts)
  * animates mask-size 100% 0% → 100% 100%, wiping downward from the top edge.
  * mask-size defaults to auto, so content is fully visible without JS / with
  * reduced motion. */
+.overflow-clip,
 .reveal {
+  overflow: hidden;
   -webkit-mask-image: linear-gradient(#000, #000);
   mask-image: linear-gradient(#000, #000);
   -webkit-mask-repeat: no-repeat;
@@ -151,7 +227,7 @@ h6 {
 }
 
 .text-link {
-  color: var(--color-heading);
+  color: var(--fg-strong);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -159,12 +235,12 @@ h6 {
 
 .container {
   width: 100%;
-  max-width: var(--container);
+  max-width: var(--mw);
   margin-inline: auto;
 }
 
 .section {
-  padding: var(--section-padding) var(--page-padding);
+  padding: var(--space-section) var(--space-page);
 }
 
 /* Responsive visibility helpers — mirror the Webflow hide-* tiers. */
@@ -197,7 +273,7 @@ h6 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 

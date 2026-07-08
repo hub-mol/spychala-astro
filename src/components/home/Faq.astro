@@ -36,9 +36,9 @@ const faqs = [
 ---
 
 <section id="faq" class="faq">
-  <div class="faq-inner">
+  <div class="faq-inner" data-list-reveal data-heading-reveal>
     <h2 data-animate>FAQ</h2>
-    <ul class="faq-list" data-faq>
+    <ul id="faq-list" class="faq-list" data-faq>
       {
         faqs.map((item) => (
           <li class="faq-item">
@@ -72,15 +72,15 @@ const faqs = [
 
 <style>
   .faq {
-    padding: var(--section-padding) var(--page-padding);
-    border-top: var(--line-thickness) solid var(--color-border);
+    padding: var(--space-section) var(--space-page);
+    border-top: var(--line) solid var(--border);
   }
   .faq-inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr;
-    gap: var(--page-padding);
-    max-width: var(--container);
+    gap: var(--space-page);
+    max-width: var(--mw);
     margin-inline: auto;
   }
   .faq-list {
@@ -89,10 +89,10 @@ const faqs = [
   .faq-item {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border);
   }
   .faq-item:first-child {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--border);
   }
   .faq-button {
     display: flex;
@@ -103,17 +103,17 @@ const faqs = [
     text-align: left;
   }
   .faq-heading {
-    font-family: var(--font-display);
+    font-family: var(--ff-display);
     font-size: var(--fs-h4);
     line-height: 1.4;
     letter-spacing: var(--ls-heading);
-    color: var(--color-heading);
+    color: var(--fg-strong);
   }
   .faq-icon {
     flex: none;
     width: 1.5rem;
     height: 1.5rem;
-    color: var(--color-heading);
+    color: var(--fg-strong);
     transition: transform 0.2s;
   }
   .faq-item.is-open .faq-icon {
@@ -134,21 +134,21 @@ const faqs = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    align-self: end;
+    align-self: start;
   }
   .faq-aside-text {
-    max-width: var(--container-small);
+    max-width: var(--mw-small);
   }
   .faq-mail {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.75rem;
-    font-family: var(--font-display);
+    font-family: var(--ff-display);
     font-size: var(--fs-h4);
   }
   .faq-mail:hover {
-    color: var(--color-accent);
+    color: var(--accent);
   }
 
   @media (--bp-landscape) {

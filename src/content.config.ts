@@ -37,12 +37,16 @@ const oferta = defineCollection({
         z.object({
           name: z.string(),
           price: z.string().optional(),
+          span: z.number().int().min(1).max(3).optional(),
+          headingStyle: z.enum(["default", "large"]).default("default"),
           items: z.array(z.string()).default([]),
         }),
       )
       .min(1),
     common: z.object({
       title: z.string(),
+      span: z.number().int().min(1).max(3).optional(),
+      headingStyle: z.enum(["default", "large"]).default("default"),
       items: z.array(z.string()).min(1),
     }),
   }),

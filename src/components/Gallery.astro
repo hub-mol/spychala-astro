@@ -13,8 +13,10 @@ const resolved = images
   .filter((x): x is { slug: string; img: import("astro").ImageMetadata } => x.img !== null)
 ---
 
-<li class="gallery">
-  <h2 class="gallery-title">{title}</h2>
+<li class="gallery" data-portfolio-reveal>
+  <a href="#" class="gallery-title">
+    <h2>{title}</h2>
+  </a>
   <div class="gallery-scroll">
     <div class="gallery-row" data-pswp>
       {
@@ -24,8 +26,7 @@ const resolved = images
             class="gallery-anchor"
             data-pswp-width={img.width}
             data-pswp-height={img.height}
-            target="_blank"
-            rel="noopener"
+            data-pswp-srcset={`/images/p3/${slug}.avif ${img.width}w`}
           >
             <Image class="gallery-img" src={img} alt="" widths={[300, 600]} sizes="40vw" loading="lazy" />
           </a>
@@ -38,20 +39,28 @@ const resolved = images
 <style>
   .gallery {
     display: grid;
-    grid-template-columns: 1fr 66vw;
-    gap: var(--page-padding);
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-page);
     place-items: end start;
   }
   .gallery-title {
     position: sticky;
     top: 4rem;
-    font-family: var(--font-display);
+    justify-self: end;
+    margin-left: var(--space-page);
+    font-style: italic;
+    letter-spacing: var(--ls-heading);
+    text-align: right;
+  }
+  .gallery-title h2 {
+    font-family: var(--ff-display);
     font-size: var(--fs-h3);
     font-style: italic;
     letter-spacing: var(--ls-heading);
+    line-height: var(--lh-h3);
   }
   .gallery-scroll {
-    width: 66vw;
+    width: 100%;
     overflow-x: auto;
     overflow-y: clip;
     scrollbar-width: none;
@@ -63,13 +72,12 @@ const resolved = images
     display: flex;
     gap: 0.5rem;
     height: 12rem;
-    padding-right: 3rem;
     width: max-content;
   }
   .gallery-anchor {
     flex: none;
     height: 100%;
-    background: var(--color-border);
+    background: var(--border);
     cursor: pointer;
   }
   .gallery-img {
@@ -89,12 +97,17 @@ const resolved = images
     }
     .gallery-title {
       position: static;
+      justify-self: start;
+      text-align: left;
+    }
+    .gallery-row {
+      margin-left: var(--space-page);
     }
   }
   @media (--bp-mobile) {
     .gallery-row {
       height: 8rem;
-      padding-right: 1rem;
+      margin-right: var(--space-page);
     }
   }
 </style>

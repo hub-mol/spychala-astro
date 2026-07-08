@@ -16,13 +16,13 @@ const cards = [
 ---
 
 <section id="oferta" class="oferta">
-  <div class="oferta-inner">
+  <div class="oferta-inner" data-offer-reveal>
     <h2 class="oferta-title" data-animate>Moja oferta</h2>
-    <div class="oferta-grid">
+    <div class="oferta-grid" data-offer-grid>
       {
         cards.map((card) => (
-          <a href={card.href} class="card">
-            <div class="card-media reveal">
+          <a href={card.href} class="card" data-offer-link>
+            <div class="card-media overflow-clip">
               <Photo
                 src={card.img}
                 alt={card.title}
@@ -51,35 +51,37 @@ const cards = [
 
 <style>
   .oferta {
-    padding: var(--section-padding) var(--page-padding);
-    border-top: var(--line-thickness) solid var(--color-border);
+    padding: var(--space-section) var(--space-page);
+    border-top: var(--line) solid var(--border);
   }
   .oferta-inner {
     display: flex;
     flex-direction: column;
     gap: 3rem;
-    max-width: var(--container);
+    max-width: var(--mw);
     margin-inline: auto;
   }
   .oferta-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--page-padding);
+    gap: var(--space-page);
   }
 
   .card {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    color: var(--color-heading);
+    color: var(--fg-strong);
     transition: color 0.3s;
   }
   .card:hover {
-    color: var(--color-accent);
+    color: var(--accent);
   }
   .card-media {
+    z-index: 1;
+    position: relative;
     aspect-ratio: 3 / 4;
-    background: var(--color-border);
+    background: var(--border);
   }
   .card-media :global(.photo),
   .card-media :global(.photo-img) {
@@ -90,8 +92,10 @@ const cards = [
     align-items: center;
     gap: 0.5rem;
     padding-right: 2px;
+    overflow: hidden;
   }
   .card-name {
+    color: inherit;
     font-size: var(--fs-h4);
     line-height: 1.4;
   }
@@ -107,11 +111,11 @@ const cards = [
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.75rem;
-    font-family: var(--font-display);
+    font-family: var(--ff-display);
     font-size: var(--fs-h4);
   }
   .more-link:hover {
-    color: var(--color-accent);
+    color: var(--accent);
   }
 
   @media (--bp-tablet) {

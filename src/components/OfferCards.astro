@@ -17,15 +17,15 @@ const offers = (await getCollection("oferta"))
 ---
 
 <section class="offers">
-  <div class="offers-inner">
+  <div class="offers-inner" data-offer-reveal>
     <h2 class="offers-title" data-animate>{heading}</h2>
-    <div class="offers-grid">
+    <div class="offers-grid" data-offer-grid>
       {
         offers.map((o) => {
           const img = assetImage(o.data.cardImage)
           return (
-            <a href={`/oferta/${o.id}`} class="card">
-              <div class="card-media reveal">
+            <a href={`/oferta/${o.id}`} class="card" data-offer-link>
+              <div class="card-media overflow-clip">
                 {img && <Photo src={img} alt={o.data.title} widths={[400, 800]} sizes="25vw" />}
               </div>
               <div class="card-foot" data-animate>
@@ -42,34 +42,36 @@ const offers = (await getCollection("oferta"))
 
 <style>
   .offers {
-    padding: var(--section-padding) var(--page-padding);
-    border-top: var(--line-thickness) solid var(--color-border);
+    padding: var(--space-section) var(--space-page);
+    border-top: var(--line) solid var(--border);
   }
   .offers-inner {
     display: flex;
     flex-direction: column;
     gap: 3rem;
-    max-width: var(--container);
+    max-width: var(--mw);
     margin-inline: auto;
   }
   .offers-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: var(--page-padding);
+    gap: var(--space-page);
   }
   .card {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    color: var(--color-heading);
+    color: var(--fg-strong);
     transition: color 0.3s;
   }
   .card:hover {
-    color: var(--color-accent);
+    color: var(--accent);
   }
   .card-media {
+    z-index: 1;
+    position: relative;
     aspect-ratio: 3 / 4;
-    background: var(--color-border);
+    background: var(--border);
   }
   .card-media :global(.photo),
   .card-media :global(.photo-img) {
@@ -79,8 +81,10 @@ const offers = (await getCollection("oferta"))
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    overflow: hidden;
   }
   .card-name {
+    color: inherit;
     font-size: var(--fs-h4);
     line-height: 1.4;
   }

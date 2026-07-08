@@ -24,19 +24,19 @@ const reviews = [
 ---
 
 <section id="opinie" class="opinie">
-  <div class="opinie-inner">
-    <h2>Wasze opinie</h2>
+  <div class="opinie-inner" data-heading-reveal>
+    <h2 data-animate>Wasze opinie</h2>
     <ul class="opinie-list">
       {
         reviews.map((review, i) => (
-          <li class:list={["review", i === reviews.length - 1 && "is-last"]}>
+          <li class:list={["review", i === reviews.length - 1 && "is-last"]} data-review-reveal>
             <figure class="review-text">
               <figcaption data-animate>{review.name}</figcaption>
-              <blockquote class="heading-h4" data-animate>
+              <blockquote class="heading-h4 heading-style-h4" data-animate>
                 {review.text}
               </blockquote>
             </figure>
-            <div class="review-photo reveal">
+            <div class="review-photo overflow-clip">
               <Photo src={review.img} alt="" widths={[400, 800]} sizes="(max-width: 991px) 40vw, 25vw" />
             </div>
           </li>
@@ -48,14 +48,14 @@ const reviews = [
 
 <style>
   .opinie {
-    padding: var(--section-padding) var(--page-padding);
-    border-top: var(--line-thickness) solid var(--color-border);
+    padding: var(--space-section) var(--space-page);
+    border-top: var(--line) solid var(--border);
   }
   .opinie-inner {
     display: flex;
     flex-direction: column;
     gap: 3rem;
-    max-width: var(--container);
+    max-width: var(--mw);
     margin-inline: auto;
   }
   .opinie-list {
@@ -66,10 +66,10 @@ const reviews = [
   .review {
     display: grid;
     grid-template-columns: 1.6fr 1fr 0.4fr 1fr;
-    gap: var(--page-padding);
+    gap: var(--space-page);
     place-items: end start;
     padding-bottom: 4rem;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border);
   }
   .review.is-last {
     padding-bottom: 0;
@@ -82,9 +82,10 @@ const reviews = [
     justify-content: space-between;
   }
   .review-text blockquote {
-    color: var(--color-heading);
+    color: var(--fg-strong);
   }
   .review-photo {
+    grid-column: 4;
     aspect-ratio: 2 / 3;
     width: 100%;
   }
@@ -99,6 +100,9 @@ const reviews = [
     }
     .review {
       grid-template-columns: 1.6fr 1fr;
+    }
+    .review-photo {
+      grid-column: auto;
     }
   }
 </style>

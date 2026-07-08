@@ -12,6 +12,7 @@ const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order
   description="Portfolio fotograficzne Pauliny Spychały — portrety, sesje analogowe i kreatywne z Łodzi."
 >
   <section class="portfolio-page">
+    <h1 class="sr-only">Portfolio</h1>
     <ul class="portfolio-list">
       {galleries.map((g) => <Gallery title={g.data.title} images={g.data.images} />)}
     </ul>
@@ -21,13 +22,24 @@ const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order
 
 <style>
   .portfolio-page {
-    padding: var(--section-padding) var(--page-padding);
+    padding: var(--space-section) 0;
+  }
+  .sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    border: 0;
   }
   .portfolio-list {
     display: flex;
     flex-direction: column;
-    gap: var(--section-padding);
-    max-width: var(--container-big);
+    gap: var(--space-section);
     margin-inline: auto;
   }
 </style>

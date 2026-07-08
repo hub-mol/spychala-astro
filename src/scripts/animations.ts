@@ -1,30 +1,12 @@
-/**
- * Port of the original site's Flowblock GSAP bundle (archived copy:
- * scripts/flowblock-gsap-main.reference.js). Same choreography, our hooks:
- *
- *   hero            → rise-in on load (y80, stagger) + mask clip on the photo
- *   section reveals → IntersectionObserver fires once per section and fades
- *                     [data-animate] / list items / imgs, clips `.reveal`
- *   collage         → desktop: mouse parallax via data-px/data-py;
- *                     mobile (≤479px): scroll scrub. Hover dims the others.
- *   oferta cards    → hovering one card dims its siblings
- *
- * Timing note: the original passed per-section duration/stagger overrides
- * into gsap.fromTo's *from* vars where GSAP ignores them, so every fade
- * effectively ran with the preset defaults (0.6s / 0.06 stagger; header
- * 0.5s / 0.02). We reproduce the effective values, not the dead code.
- * Hover dims run even with prefers-reduced-motion (like the original —
- * they're opacity-only); everything that moves is guarded.
- */
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
 gsap.registerPlugin(ScrollTrigger)
 
-let ctx: gsap.Context | null = null
-let observers: IntersectionObserver[] = []
-
 type Targets = NodeListOf<Element> | Element[]
+
+const isReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
+const isMobile = () => matchMedia("(max-width: 479px)").matches
 
 function fade(els: Targets, y = 60, vars: gsap.TweenVars = {}) {
   if (!els.length) return
@@ -35,169 +17,201 @@ function fade(els: Targets, y = 60, vars: gsap.TweenVars = {}) {
   )
 }
 
-function clip(els: Targets, stagger = 0) {
-  if (!els.length) return
+function imageClip(els: Targets | Element | null, stagger = 0) {
+  if (!els) return
+  const targets = "length" in els ? els : [els]
+  if (!targets.length) return
   gsap.fromTo(
-    els,
+    targets,
     { maskSize: "100% 0%" },
     { maskSize: "100% 100%", duration: 0.6, delay: 0.1, stagger, ease: "power2.out" },
   )
 }
 
-/** Observe every match; run the handler once when it enters the viewport. */
-function inView(selector: string, handler: (el: Element) => void, threshold = 0) {
+function offerCardsReveal(cards: Element[]) {
+  if (!cards.length) return
+
+  const tl = gsap.timeline()
+
+  cards.forEach((card, index) => {
+    const media = card.querySelector(".card-media")
+    const foot = card.querySelector(".card-foot")
+    const start = index * 0.18
+
+    if (media) {
+      tl.fromTo(media, { maskSize: "100% 0%" }, { maskSize: "100% 100%", duration: 0.6, ease: "power2.out" }, start)
+    }
+
+    if (foot) {
+      tl.fromTo(
+        foot,
+        { autoAlpha: 0, y: -60 },
+        { autoAlpha: 1, y: 0, duration: 0.48, ease: "power2.out" },
+        start + 0.06,
+      )
+    }
+  })
+}
+
+function onceInView(selector: string, handler: (el: Element) => void, threshold = 0) {
   const io = new IntersectionObserver(
-    (entries, obs) => {
+    (entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return
-        obs.unobserve(entry.target)
-        ctx?.add(() => handler(entry.target))
+        if ((entry.target as HTMLElement).dataset.animated) return
+        ;(entry.target as HTMLElement).dataset.animated = "true"
+        observer.unobserve(entry.target)
+        handler(entry.target)
       })
     },
     { threshold },
   )
+
   document.querySelectorAll(selector).forEach((el) => io.observe(el))
-  observers.push(io)
 }
 
-function initHero() {
-  const hero = document.querySelector(".hero, .oferta-hero")
-  if (!hero) return
-  fade(hero.querySelectorAll("[data-animate]"), 80, { duration: 0.5, stagger: 0.02 })
-  clip(hero.querySelectorAll(".reveal"))
-}
-
-function initSectionReveals() {
-  inView(
-    ".oferta-inner, .offers-inner",
-    (el) => {
-      fade(el.querySelectorAll("[data-animate], .card-media"))
-      clip(el.querySelectorAll(".reveal"), 0.18)
-    },
-    0.1,
-  )
-  inView(".review", (el) => {
-    fade(el.querySelectorAll("[data-animate], img"))
-    clip(el.querySelectorAll(".reveal"))
-  })
-  inView(".opinie-inner", (el) => fade(el.querySelectorAll(":scope > h2")), 0.1)
-  inView(".proces-inner", (el) => fade(el.querySelectorAll("ol li, [data-animate]")))
-  inView(".faq-inner", (el) => fade(el.querySelectorAll("ul li, [data-animate]")))
-  inView(
-    ".cta-layout",
-    (el) => {
-      fade(el.querySelectorAll("[data-animate], img"))
-      clip(el.querySelectorAll(".reveal"))
-    },
-    0.1,
-  )
-  inView(".portfolio-inner, .przyklady-inner", (el) =>
-    fade(el.querySelectorAll(".portfolio-head, .przyklady-heading, .shot")),
-  )
-  inView(".gallery", (el) => fade(el.querySelectorAll(".gallery-title, .gallery-anchor")))
-  // Pricing table on the oferta subpages: heading + CTA, then each package
-  // column staggers its rows as it scrolls in.
-  inView(".pakiety-inner", (el) => fade(el.querySelectorAll(":scope > h2, .pakiety-cta")), 0.1)
-  inView(".pakiety-list ul", (el) => fade(el.querySelectorAll("li")), 0.1)
-}
-
-function initCollageParallax() {
-  const collage = document.querySelector<HTMLElement>("[data-collage]")
-  if (!collage) return
-  const section = collage.closest("section") ?? collage
-  const shots = gsap.utils.toArray<HTMLElement>(".shot", collage)
-
-  if (matchMedia("(max-width: 479px)").matches) {
-    // No pointer on mobile — drift the shots on scroll instead (py only,
-    // exactly like the original).
-    shots.forEach((shot) => {
-      const py = parseFloat(shot.dataset.py ?? "0") || 0
-      gsap.to(shot, {
-        y: () => 2.8 * py + "lvh",
-        x: () => 0.9 * py + "lvh",
-        ease: "none",
-        scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
-      })
-    })
-    return
-  }
-
-  section.addEventListener("mousemove", (e) => {
-    const r = section.getBoundingClientRect()
-    const relX = (e.clientX - r.left) / r.width - 0.5
-    const relY = (e.clientY - r.top) / r.height - 0.5
-    shots.forEach((shot) => {
-      const px = parseFloat(shot.dataset.px ?? "0") || 0
-      const py = parseFloat(shot.dataset.py ?? "0") || 0
-      gsap.to(shot, { x: relX * 24 * px, y: relY * 12 * py, duration: 0.5, ease: "power2.out" })
-    })
-  })
-}
-
-const dimTo = (els: Targets, opacity: number) =>
-  gsap.to(els, { opacity, duration: 0.3, ease: opacity < 1 ? "power1.out" : "power1.in" })
-
-function onHover(el: Element, enter: () => void, leave: () => void) {
+function hover(el: Element, enter: () => void, leave: () => void) {
   el.addEventListener("mouseenter", enter)
   el.addEventListener("mouseleave", leave)
   el.addEventListener("focus", enter)
   el.addEventListener("blur", leave)
 }
 
-function initHoverDims() {
-  // Oferta cards: hovering one fades the rest of the grid to half.
-  document.querySelectorAll(".oferta-grid, .offers-grid").forEach((grid) => {
-    const cards = [...grid.querySelectorAll(".card")]
-    cards.forEach((card) => {
-      onHover(
-        card,
+function dim(els: Targets, opacity: number) {
+  gsap.to(els, { opacity, duration: 0.3, ease: opacity < 1 ? "power1.out" : "power1.in" })
+}
+
+function initOfertaHover() {
+  document.querySelectorAll("[data-offer-grid]").forEach((grid) => {
+    const links = [...grid.querySelectorAll("[data-offer-link]")]
+    links.forEach((link) => {
+      hover(
+        link,
         () =>
-          dimTo(
-            cards.filter((c) => c !== card),
+          dim(
+            links.filter((item) => item !== link),
             0.5,
           ),
-        () => dimTo(cards, 1),
+        () => dim(links, 1),
       )
     })
   })
+}
 
-  // Collage: the centre Portfolio link dims every shot; hovering a shot dims
-  // the other shots.
-  const collage = document.querySelector("[data-collage]")
-  if (!collage) return
-  const section = collage.closest("section") ?? collage
-  const shots = [...collage.querySelectorAll(".shot")]
-  const head = section.querySelector(".portfolio-head")
-  if (head) {
-    onHover(
-      head,
-      () => dimTo(section.querySelectorAll("img"), 0.5),
-      () => dimTo(section.querySelectorAll("img"), 1),
-    )
-  }
-  const imgsOf = (els: Element[]) => els.flatMap((s) => [...s.querySelectorAll("img")])
-  shots.forEach((shot) => {
-    onHover(
-      shot,
-      () => dimTo(imgsOf(shots.filter((s) => s !== shot)), 0.5),
-      () => dimTo(imgsOf(shots), 1),
-    )
+function initFloatingImages() {
+  document.querySelectorAll<HTMLElement>("[data-collage]").forEach((section) => {
+    const anchors = [...section.querySelectorAll<HTMLElement>("[data-collage-item]")]
+    if (!anchors.length) return
+
+    if (isMobile()) {
+      anchors.forEach((anchor) => {
+        const py = parseFloat(anchor.dataset.py ?? "0") || 0
+        gsap.to(anchor, {
+          y: () => 2.8 * py + "lvh",
+          x: () => 0.9 * py + "lvh",
+          ease: "none",
+          scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
+        })
+      })
+    } else {
+      section.addEventListener("mousemove", (event) => {
+        const rect = section.getBoundingClientRect()
+        const relX = (event.clientX - rect.left) / rect.width - 0.5
+        const relY = (event.clientY - rect.top) / rect.height - 0.5
+
+        anchors.forEach((anchor) => {
+          const px = parseFloat(anchor.dataset.px ?? "0") || 0
+          const py = parseFloat(anchor.dataset.py ?? "0") || 0
+          gsap.to(anchor, { x: relX * 24 * px, y: relY * 12 * py, duration: 0.5, ease: "power2.out" })
+        })
+      })
+    }
+
+    const headingLink = section.querySelector(".portfolio-head")
+    if (headingLink) {
+      hover(
+        headingLink,
+        () => dim(section.querySelectorAll("img"), 0.5),
+        () => dim(section.querySelectorAll("img"), 1),
+      )
+    }
+
+    anchors.forEach((anchor) => {
+      hover(
+        anchor,
+        () => {
+          const rest = anchors.flatMap((item) => (item === anchor ? [] : [...item.querySelectorAll("img")]))
+          dim(rest, 0.5)
+        },
+        () =>
+          dim(
+            anchors.flatMap((item) => [...item.querySelectorAll("img")]),
+            1,
+          ),
+      )
+    })
+  })
+}
+
+function initHero() {
+  const header = document.querySelector("header")
+  if (!header) return
+  fade(header.querySelectorAll("[data-animate]"), 80, { duration: 0.5, stagger: 0.02 })
+  imageClip(header.querySelector(".overflow-clip"))
+}
+
+const handlers = {
+  opinia(el: Element) {
+    fade(el.querySelectorAll("[data-animate], img"))
+    imageClip(el.querySelector(".overflow-clip"))
+  },
+  cta(el: Element) {
+    fade(el.querySelectorAll("[data-animate], img"))
+    imageClip(el.querySelector(".overflow-clip"))
+  },
+  oferta(el: Element) {
+    fade(el.querySelectorAll("[data-animate]:not(.card-foot)"))
+    offerCardsReveal([...el.querySelectorAll(".card")])
+  },
+  list(el: Element) {
+    fade(el.querySelectorAll("ul li, ol li, [data-animate]"))
+  },
+  heading(el: Element) {
+    fade(el.querySelectorAll("h1, h2, h3, h4, h5"))
+  },
+  portfolio(el: Element) {
+    fade(el.querySelectorAll(".portfolio-head, [data-collage-item]"))
+  },
+  przyklady(el: Element) {
+    fade(el.querySelectorAll(".gallery-title, .gallery-anchor"))
+  },
+}
+
+function runHandlers(...fns: Array<(el: Element) => void>) {
+  return (el: Element) => fns.forEach((fn) => fn(el))
+}
+
+function initReveals() {
+  onceInView("[data-offer-reveal]", handlers.oferta, 0.1)
+  onceInView("[data-review-reveal]", handlers.opinia)
+  onceInView("[data-heading-reveal]", handlers.heading, 0.1)
+  onceInView("[data-list-reveal]", runHandlers(handlers.list, handlers.heading))
+  onceInView("[data-cta]", handlers.cta, 0.1)
+  onceInView("[data-portfolio-reveal]", handlers.przyklady)
+  onceInView("[data-collage]", handlers.portfolio)
+  onceInView("[data-package-list]", handlers.list, 0.1)
+
+  onceInView("[data-compare]", (el) => {
+    fade(el.querySelectorAll("h2, .pakiety-cta"))
   })
 }
 
 export function initAnimations() {
-  // Tear down triggers/observers from the previous page before re-binding.
-  ctx?.revert()
-  observers.forEach((o) => o.disconnect())
-  observers = []
+  initOfertaHover()
+  initFloatingImages()
 
-  initHoverDims()
+  if (isReduced()) return
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
-
-  ctx = gsap.context(() => {
-    initHero()
-    initSectionReveals()
-    initCollageParallax()
-  })
+  initHero()
+  initReveals()
 }

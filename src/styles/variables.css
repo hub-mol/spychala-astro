@@ -1,35 +1,27 @@
 /* ─── Design tokens ──────────────────────────────────────────────────────────
  * Clean rename of the Webflow Client-First brand system. Values are 1:1 with
  * the original; only the names changed (e.g. --base-color-brand--blue-300 →
- * --color-text). Responsive overrides live at the bottom.
+ * --fg). Responsive overrides live at the bottom.
  * ───────────────────────────────────────────────────────────────────────── */
 
 :root {
   /* Colors — brand palette */
-  --color-bg: #0b0c0f;
-  --color-heading: #f7faff;
-  --color-text: #dee4f1;
-  --color-text-secondary: #b1b4be;
-  --color-text-muted: #9b9fac;
-  --color-border: #2b2d31;
-  --color-accent: #eeff97;
-  --color-focus: #2d62ff;
-
-  /* Tints (kept for surfaces / hovers) */
-  --color-blue-200: #eff3fa;
-  --color-blue-400: #cdd5e7;
-  --color-blue-800: #4f535c;
+  --bg: #0b0c0f;
+  --fg-strong: #f7faff;
+  --fg: #dee4f1;
+  --fg-muted: #b1b4be;
+  --fg-subtle: #9b9fac;
+  --border: #2b2d31;
+  --accent: #eeff97;
+  --focus: #2d62ff;
 
   /* Type families */
-  --font-body: "DM Sans", Arial, sans-serif;
-  --font-display: "Junicode", Georgia, serif;
+  --ff-body: "DM Sans", Arial, sans-serif;
+  --ff-display: "Junicode", Georgia, serif;
 
   /* Weights */
-  --fw-thin: 100;
   --fw-light: 300;
   --fw-regular: 400;
-  --fw-medium: 500;
-  --fw-semibold: 600;
   --fw-body: var(--fw-light);
   --fw-heading: var(--fw-regular);
 
@@ -52,34 +44,33 @@
   --ls-heading: -0.04em;
 
   /* Spacing (page-padding shrinks per breakpoint below) */
-  --page-padding: 3rem;
-  --section-padding: 8rem;
-  --line-thickness: 1px;
+  --space-page: 3rem;
+  --space-section: 8rem;
+  --line: 1px;
 
   /* Containers */
-  --container: 74rem;
-  --container-big: 104rem;
-  --container-medium: 44rem;
-  --container-small: 29rem;
+  --mw: 74rem;
+  --mw-wide: 104rem;
+  --mw-small: 29rem;
 }
 
 /* ─── Responsive overrides (faithful to the Webflow tiers) ─────────────────── */
 
 @media (--bp-tablet) {
   :root {
-    --page-padding: 1.5rem;
+    --space-page: 1.5rem;
   }
 }
 
 @media (--bp-landscape) {
   :root {
-    --page-padding: 1.25rem;
+    --space-page: 1.25rem;
   }
 }
 
 @media (--bp-mobile) {
   :root {
-    --page-padding: 1rem;
+    --space-page: 1rem;
     --fs-h1: 3.7rem;
     --fs-h2: 2.3rem;
     --fs-h3: 1.4rem;

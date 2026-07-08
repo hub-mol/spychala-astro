@@ -5,8 +5,8 @@ import gory from "../../assets/home/cta-gory.avif"
 
 interface Props {
   /**
-   * Text-only variant (the Webflow cta_layout-portfolio): no photo and
-   * Instagram listed before Facebook, as on the original /portfolio.
+   * Text-only variant: no photo and Instagram listed before Facebook, as on
+   * the original /portfolio.
    */
   noImage?: boolean
 }
@@ -24,29 +24,27 @@ const socials = noImage
 ---
 
 <section class="cta" id="kontakt">
-  <div class="cta-layout">
-    {
-      !noImage && (
-        <div class="cta-media reveal">
-          <Photo src={gory} alt="" widths={[400, 800]} sizes="(max-width: 767px) 100vw, 40vw" />
-        </div>
-      )
-    }
+  <div class="cta-layout" data-cta>
+    <div class="cta-media overflow-clip" aria-hidden={noImage ? "true" : undefined}>
+      {!noImage && <Photo src={gory} alt="" widths={[400, 800]} sizes="(max-width: 767px) 100vw, 40vw" />}
+    </div>
     <div class="cta-text">
-      <p class="cta-lead heading-h4" data-animate>
-        Szanuję prywatność klientów, przejmuję się dobrostanem zwierząt, a także wybieram lokalne,
-        <em class="italic">etyczne</em> marki budując garderobę do moich sesji.
+      <p class="cta-lead heading-h4">
+        <span data-animate class="heading-style-h4">
+          Szanuję prywatność klientów, przejmuję się dobrostanem zwierząt, a także wybieram lokalne,
+          <em class="italic">etyczne</em> marki budując garderobę do moich sesji.
+        </span>
       </p>
       <div class="cta-links">
         <span data-animate>Umów foto sesję pełną szacunku i komfortu.</span>
         {
           socials.map(([href, label]) => (
-            <a href={href} target="_blank" rel="noopener" class="cta-link" data-animate>
+            <a href={href} target="_blank" rel="noopener" class="cta-link link-h3" data-animate>
               {label}
             </a>
           ))
         }
-        <a href={`mailto:${site.email}`} class="cta-link" data-animate>{site.email}</a>
+        <a href={`mailto:${site.email}`} class="cta-link link-h3" data-animate>{site.email}</a>
       </div>
     </div>
   </div>
@@ -54,14 +52,14 @@ const socials = noImage
 
 <style>
   .cta {
-    padding: var(--section-padding) var(--page-padding);
-    border-top: var(--line-thickness) solid var(--color-border);
+    padding: var(--space-section) var(--space-page);
+    border-top: var(--line) solid var(--border);
   }
   .cta-layout {
     display: grid;
     grid-template-columns: 1.6fr 0.4fr 1fr 1fr;
-    gap: var(--page-padding);
-    max-width: var(--container);
+    gap: var(--space-page);
+    max-width: var(--mw);
     margin-inline: auto;
   }
   .cta-media {
@@ -78,7 +76,7 @@ const socials = noImage
     flex-direction: column;
     justify-content: flex-end;
     gap: 3rem;
-    max-width: var(--container-small);
+    max-width: var(--mw-small);
   }
   .cta-links {
     display: flex;
@@ -88,14 +86,14 @@ const socials = noImage
   .cta-link {
     margin-top: 2px;
     padding: 0.75rem 0 0.5rem;
-    font-family: var(--font-display);
+    font-family: var(--ff-display);
     font-size: var(--fs-h3);
     line-height: 1.3;
     letter-spacing: var(--ls-heading);
-    color: var(--color-heading);
+    color: var(--fg-strong);
   }
   .cta-link:hover {
-    color: var(--color-accent);
+    color: var(--accent);
   }
 
   @media (--bp-landscape) {
@@ -105,7 +103,7 @@ const socials = noImage
     .cta-layout {
       display: flex;
       flex-direction: column;
-      max-width: var(--container-small);
+      max-width: var(--mw-small);
     }
     .cta-media {
       order: -1;
