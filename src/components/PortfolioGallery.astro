@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from "astro:content"
+import Gallery from "./Gallery.astro"
+
+interface Props {
+  view: "creative" | "ordered"
+  galleries: CollectionEntry<"galleries">[]
+}
+
+const { view, galleries } = Astro.props
+---
+
+<section class="portfolio-page" data-portfolio-view={view}>
+  <ul class="portfolio-list">
+    {galleries.map((g) => <Gallery title={g.data.title} images={g.data.images} view={view} />)}
+  </ul>
+</section>
+
+<style>
+  .portfolio-page {
+    padding: var(--space-section) 0;
+    border-top: var(--line) solid var(--border);
+  }
+  .portfolio-page[data-portfolio-view="creative"] {
+    width: 100vw;
+    height: calc(100svh - 3rem * 3);
+    min-height: 15rem;
+    padding: 0;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+  }
+  .portfolio-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-section);
+    margin-inline: auto;
+  }
+  .portfolio-page[data-portfolio-view="creative"] .portfolio-list {
+    position: relative;
+    width: 84rem;
+    height: 128rem;
+    gap: 0;
+    margin: 0;
+    transform: translate3d(var(--portfolio-pan-x, 0px), var(--portfolio-pan-y, 0px), 0);
+    will-change: transform;
+  }
+  .portfolio-page[data-portfolio-view="creative"] :global(.gallery-anchor) {
+    position: absolute;
+    left: var(--portfolio-x, 50%);
+    top: var(--portfolio-y, 50%);
+    width: var(--portfolio-width, 10%);
+    height: auto;
+    aspect-ratio: var(--portfolio-ratio, 3 / 4);
+    transform: translate(-50%, -50%) scale(var(--portfolio-scale, 1)) !important;
+    transition: opacity 0.18s ease;
+    z-index: var(--portfolio-layer, 1);
+  }
+  .portfolio-page[data-portfolio-view="creative"] :global(.gallery-img) {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (min-width: 480px) {
+    .portfolio-page[data-portfolio-view="creative"] .portfolio-list {
+      width: 128rem;
+      height: 128rem;
+    }
+  }
+  @media (--bp-mobile) {
+    .portfolio-page[data-portfolio-view="creative"] :global(.gallery-anchor) {
+      width: var(--portfolio-width, 8%);
+    }
+  }
+  @media (--bp-tablet) {
+    .portfolio-page[data-portfolio-view="creative"] {
+      cursor: grab;
+    }
+    .portfolio-page[data-portfolio-view="creative"].is-dragging {
+      cursor: grabbing;
+    }
+  }
+  @media (min-width: 992px) {
+    .portfolio-page[data-portfolio-view="creative"] .portfolio-list {
+      width: 192rem;
+      height: 96rem;
+    }
+  }
+</style>

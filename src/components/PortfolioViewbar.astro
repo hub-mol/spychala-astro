@@ -1,0 +1,69 @@
+---
+interface Props {
+  active: "creative" | "ordered"
+}
+
+const { active } = Astro.props
+---
+
+<nav class="portfolio-viewbar" aria-label="Widok portfolio" data-portfolio-viewbar>
+  <div class="portfolio-viewbar-inner">
+    <div class="portfolio-viewbar-layout">
+      <h1 class="portfolio-title">Portfolio</h1>
+      <div class="portfolio-view-switch" aria-label="Przełącz widok portfolio">
+        <a
+          class:list={["portfolio-view-button", active === "creative" && "is-active"]}
+          href="/portfolio"
+          aria-current={active === "creative" ? "page" : undefined}
+        >
+          <span>creative</span>
+        </a>
+        <a
+          class:list={["portfolio-view-button", active === "ordered" && "is-active"]}
+          href="/portfolio/ordered"
+          aria-current={active === "ordered" ? "page" : undefined}
+        >
+          <span>ordered</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .portfolio-viewbar {
+    height: 3rem;
+    margin-top: 3rem;
+  }
+  .portfolio-viewbar-inner {
+    padding-inline: var(--space-page);
+  }
+  .portfolio-viewbar-layout {
+    display: flex;
+    align-items: center;
+    height: 3rem;
+    max-width: var(--mw);
+    margin-inline: auto;
+  }
+  .portfolio-title {
+    padding-right: 2rem;
+    color: var(--fg);
+    font-family: var(--ff-body);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    line-height: var(--lh-body);
+    letter-spacing: var(--ls-body);
+  }
+  .portfolio-view-switch {
+    display: flex;
+    align-items: center;
+  }
+  .portfolio-view-button {
+    padding: 1rem;
+    color: var(--fg);
+  }
+  .portfolio-view-button.is-active {
+    color: var(--fg-strong);
+    font-weight: 500;
+  }
+</style>

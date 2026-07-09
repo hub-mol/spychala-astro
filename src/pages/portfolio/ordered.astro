@@ -1,0 +1,15 @@
+---
+import { getCollection } from "astro:content"
+import Page from "../../layouts/Page.astro"
+import Cta from "../../components/home/Cta.astro"
+import PortfolioGallery from "../../components/PortfolioGallery.astro"
+import PortfolioViewbar from "../../components/PortfolioViewbar.astro"
+
+const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order - b.data.order)
+---
+
+<Page title="Portfolio" description="Portfolio fotograficzne Pauliny Spychały — uporządkowany widok serii zdjęciowych.">
+  <PortfolioViewbar active="ordered" />
+  <PortfolioGallery view="ordered" galleries={galleries} />
+  <Cta imagePath="/images/portfolio-cta.avif" />
+</Page>

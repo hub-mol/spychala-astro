@@ -1,0 +1,149 @@
+---
+import Arrow from "./Arrow.astro"
+
+interface Column {
+  name?: string
+  title?: string
+  price?: string
+  span?: number
+  items: string[]
+}
+
+interface PackageColumn extends Column {
+  title: string
+}
+
+interface Props {
+  packages: Column[]
+  details?: Column[]
+  ctaLabel: string
+}
+
+const { packages, details = [], ctaLabel } = Astro.props
+const columns: PackageColumn[] = [
+  ...packages.map((column) => ({ ...column, title: column.name ?? column.title })),
+  ...details.map((column) => ({ ...column, title: column.title ?? column.name })),
+].filter((column): column is PackageColumn => Boolean(column.title))
+const cols = Math.min(Math.max(columns.length, ...columns.map((column) => column.span ?? 1)), 3)
+
+function titleParts(title: string) {
+  return title.split(/(każdej)/i)
+}
+---
+
+<section id="pakiety" class="packages">
+  <div class="packages-inner">
+    <div class="packages-layout">
+      <h2 class="packages-title">Wybierz pakiet dla Ciebie</h2>
+      <ul class="packages-list" style={`--cols: ${cols}`}>
+        {
+          columns.map((column) => (
+            <li class="packages-column" style={column.span ? `grid-column: span ${column.span}` : undefined}>
+              <ul>
+                <li class="packages-head">
+                  <h3>
+                    {titleParts(column.title).map((part) =>
+                      part.toLowerCase() === "każdej" ? <em class="italic">{part}</em> : part,
+                    )}
+                  </h3>
+                </li>
+                {column.price && <li class="packages-item packages-price">{column.price}</li>}
+                {column.items.map((item) => (
+                  <li class="packages-item">{item}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="packages-cta">
+        <a href="#kontakt" class="packages-link">
+          <span>{ctaLabel}</span>
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .packages {
+    padding: var(--space-section) var(--space-page);
+    border-top: var(--line) solid var(--border);
+  }
+  .packages-inner {
+    max-width: var(--mw);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .packages-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+  .packages-list {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: 3rem;
+    justify-content: center;
+    align-items: start;
+    overflow: clip;
+  }
+  .packages-column {
+    min-width: 0;
+  }
+  .packages-head {
+    border-bottom: var(--line) solid var(--border);
+    padding-bottom: 0.5rem;
+  }
+  .packages-item {
+    border-bottom: var(--line) solid var(--border);
+    padding: 1rem 2rem;
+  }
+  .packages-price {
+    color: var(--accent);
+  }
+  .packages-cta {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-page);
+  }
+  .packages-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-family: var(--ff-display);
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+    letter-spacing: var(--ls-heading);
+    color: var(--fg-strong);
+  }
+  .packages-link:hover {
+    color: var(--accent);
+  }
+
+  @media (--bp-tablet) {
+    .packages-inner {
+      text-align: left;
+    }
+    .packages-list {
+      gap: 2rem 1rem;
+    }
+    .packages-item {
+      padding: 1rem 0;
+    }
+    .packages-cta {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (--bp-landscape) {
+    .packages-list {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 3rem;
+    }
+  }
+</style>
