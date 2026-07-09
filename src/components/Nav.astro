@@ -52,7 +52,7 @@ const isHome = Astro.url.pathname === "/"
             <div class="nav-dropdown-group">
               <span class="text-color-primary">Kontakt</span>
               <a href={site.instagram} target="_blank" rel="noopener" class="link-h3">Instagram</a>
-              <a href={site.facebook} target="_blank" rel="noopener" class="link-h3">Facebook</a>
+              <a href={site.facebook} target="_blank" rel="noopener" class="link-h3 hide-mobile">Facebook</a>
               <a href={`mailto:${site.email}`} class="link-h3">{site.email}</a>
             </div>
             <div class="nav-legal">
@@ -276,14 +276,13 @@ const isHome = Astro.url.pathname === "/"
 
   @media (--bp-landscape) {
     .nav-menu {
-      height: 100lvh;
+      padding: 0.875rem var(--space-page);
       overflow-y: auto;
     }
     .nav-dropdown-layout {
       display: flex;
       flex-direction: column;
       gap: 2.5rem;
-      min-height: calc(100dvh - 4rem);
     }
     .nav-legal {
       flex-direction: column;

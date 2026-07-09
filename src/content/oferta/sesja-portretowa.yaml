@@ -22,7 +22,7 @@ packages:
     items:
       - sesja 90 minut
       - 12 obrobionych zdjęć, które wybierzesz spośród wstępnie wyselekcjonowanych
-      - 12 wydruków w formacie 10×15 + 2 w formacie 13x18
+      - 12 wydruków 10×15 + 2 wydruki 13x18
 common:
   title: dla każdej sesji
   span: 3

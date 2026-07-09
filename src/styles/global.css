@@ -211,6 +211,7 @@ h6 {
 
 /* Responsive visibility helpers — mirror the Webflow hide-* tiers. */
 @media (--bp-landscape) {
+  .hide-mobile,
   .hide-landscape {
     display: none !important;
   }
