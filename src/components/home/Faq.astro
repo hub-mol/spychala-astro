@@ -2,7 +2,6 @@
 import Arrow from "../Arrow.astro"
 import site from "../../data/site.json"
 
-// TODO(content): these can move into a `faq` content collection later.
 const faqs = [
   {
     q: "Jakie masz doświadczenie?",
@@ -36,31 +35,33 @@ const faqs = [
 ---
 
 <section id="faq" class="faq">
-  <div class="faq-inner" data-list-reveal data-heading-reveal>
-    <h2 data-animate>FAQ</h2>
+  <div class="faq-inner" data-list-reveal>
+    <h2 data-animate-child>FAQ</h2>
     <ul id="faq-list" class="faq-list" data-faq>
       {
         faqs.map((item) => (
           <li class="faq-item">
-            <button class="faq-button" aria-expanded="false">
-              <h3 class="faq-heading">{item.q}</h3>
-              <span class="faq-icon" aria-hidden="true">
-                <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path
-                    d="M21 12.5C21 12.6989 20.921 12.8897 20.7803 13.0303C20.6397 13.171 20.4489 13.25 20.25 13.25H12.75V20.75C12.75 20.9489 12.671 21.1397 12.5303 21.2803C12.3897 21.421 12.1989 21.5 12 21.5C11.8011 21.5 11.6103 21.421 11.4697 21.2803C11.329 21.1397 11.25 20.9489 11.25 20.75V13.25H3.75C3.55109 13.25 3.36032 13.171 3.21967 13.0303C3.07902 12.8897 3 12.6989 3 12.5C3 12.3011 3.07902 12.1103 3.21967 11.9697C3.36032 11.829 3.55109 11.75 3.75 11.75H11.25V4.25C11.25 4.05109 11.329 3.86032 11.4697 3.71967C11.6103 3.57902 11.8011 3.5 12 3.5C12.1989 3.5 12.3897 3.57902 12.5303 3.71967C12.671 3.86032 12.75 4.05109 12.75 4.25V11.75H20.25C20.4489 11.75 20.6397 11.829 20.7803 11.9697C20.921 12.1103 21 12.3011 21 12.5Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </span>
-            </button>
-            <div class="faq-panel">
-              {item.html ? <p class="faq-answer" set:html={item.html} /> : <p class="faq-answer">{item.a}</p>}
+            <div class="faq-item-child" data-animate-child>
+              <button class="faq-button" aria-expanded="false">
+                <h3 class="faq-heading">{item.q}</h3>
+                <span class="faq-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      d="M21 12.5C21 12.6989 20.921 12.8897 20.7803 13.0303C20.6397 13.171 20.4489 13.25 20.25 13.25H12.75V20.75C12.75 20.9489 12.671 21.1397 12.5303 21.2803C12.3897 21.421 12.1989 21.5 12 21.5C11.8011 21.5 11.6103 21.421 11.4697 21.2803C11.329 21.1397 11.25 20.9489 11.25 20.75V13.25H3.75C3.55109 13.25 3.36032 13.171 3.21967 13.0303C3.07902 12.8897 3 12.6989 3 12.5C3 12.3011 3.07902 12.1103 3.21967 11.9697C3.36032 11.829 3.55109 11.75 3.75 11.75H11.25V4.25C11.25 4.05109 11.329 3.86032 11.4697 3.71967C11.6103 3.57902 11.8011 3.5 12 3.5C12.1989 3.5 12.3897 3.57902 12.5303 3.71967C12.671 3.86032 12.75 4.05109 12.75 4.25V11.75H20.25C20.4489 11.75 20.6397 11.829 20.7803 11.9697C20.921 12.1103 21 12.3011 21 12.5Z"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-panel">
+                {item.html ? <p class="faq-answer" set:html={item.html} /> : <p class="faq-answer">{item.a}</p>}
+              </div>
             </div>
           </li>
         ))
       }
     </ul>
-    <div class="faq-aside" data-animate>
+    <div class="faq-aside" data-animate-child>
       <p class="faq-aside-text">Nie znalazłeś odpowiedzi na swoje pytanie?<br />Daj znać, chętnie pomogę!</p>
       <a href={`mailto:${site.email}`} class="faq-mail">
         <span>{site.email}</span>
@@ -93,6 +94,10 @@ const faqs = [
   }
   .faq-item:first-child {
     border-top: 1px solid var(--border);
+  }
+  .faq-item-child {
+    display: flex;
+    flex-direction: column;
   }
   .faq-button {
     display: flex;

@@ -9,9 +9,10 @@ interface Props {
    * the original /portfolio.
    */
   noImage?: boolean
+  imagePath?: string
 }
 
-const { noImage = false } = Astro.props
+const { noImage = false, imagePath } = Astro.props
 const socials = noImage
   ? [
       [site.instagram, "Instagram"],
@@ -25,11 +26,20 @@ const socials = noImage
 
 <section class="cta" id="kontakt">
   <div class="cta-layout" data-cta>
-    <div class="cta-media overflow-clip" aria-hidden={noImage ? "true" : undefined}>
-      {!noImage && <Photo src={gory} alt="" widths={[400, 800]} sizes="(max-width: 767px) 100vw, 40vw" />}
+    <div class="cta-media" aria-hidden={noImage ? "true" : undefined}>
+      {
+        !noImage &&
+          (imagePath ? (
+            <div class="photo">
+              <img class="photo-img" src={imagePath} alt="" loading="lazy" />
+            </div>
+          ) : (
+            <Photo src={gory} alt="" widths={[400, 800]} sizes="(max-width: 767px) 100vw, 40vw" />
+          ))
+      }
     </div>
     <div class="cta-text">
-      <p class="cta-lead heading-h4">
+      <p class="cta-lead">
         <span data-animate class="heading-style-h4">
           Szanuję prywatność klientów, przejmuję się dobrostanem zwierząt, a także wybieram lokalne,
           <em class="italic">etyczne</em> marki budując garderobę do moich sesji.
@@ -65,12 +75,33 @@ const socials = noImage
   .cta-media {
     grid-column: 1;
     aspect-ratio: 2 / 3;
+    overflow: hidden;
   }
   .cta-media :global(.photo),
-  .cta-media :global(.photo-img) {
+  .cta-media :global(.photo-img),
+  .cta-media .photo,
+  .cta-media .photo-img {
     height: 100%;
   }
+  .cta-media :global(.photo),
+  .cta-media .photo {
+    -webkit-mask-image: linear-gradient(#000, #000);
+    mask-image: linear-gradient(#000, #000);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    overflow: clip;
+  }
+  .cta-media :global(img),
+  .cta-media img,
+  .cta-media :global(.photo-img),
+  .cta-media .photo-img {
+    width: 100%;
+    object-fit: cover;
+    filter: contrast(101%) saturate(102%);
+  }
   .cta-text {
+    position: relative;
+    z-index: 1;
     grid-column: 3 / 5;
     display: flex;
     flex-direction: column;
@@ -98,18 +129,35 @@ const socials = noImage
 
   @media (--bp-landscape) {
     .cta {
-      padding-bottom: 4rem;
+      padding: var(--space-section) 0;
     }
     .cta-layout {
       display: flex;
       flex-direction: column;
       max-width: var(--mw-small);
     }
+    .cta-text {
+      padding-inline: var(--space-page);
+    }
     .cta-media {
       order: -1;
       margin-bottom: -50%;
       -webkit-mask: linear-gradient(#000 15%, gray 33%, transparent 85%);
       mask: linear-gradient(#000 15%, gray 33%, transparent 85%);
+    }
+  }
+
+  @media (--bp-mobile) {
+    .cta {
+      padding: 0 0 4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cta-media :global(.photo),
+    .cta-media .photo {
+      -webkit-mask-size: 100% 0%;
+      mask-size: 100% 0%;
     }
   }
 </style>

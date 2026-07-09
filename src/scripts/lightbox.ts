@@ -1,3 +1,4 @@
+import PhotoSwipe from "photoswipe"
 import PhotoSwipeLightbox from "photoswipe/lightbox"
 import "photoswipe/style.css"
 import "../styles/photoswipe.css"
@@ -10,6 +11,27 @@ const closeIcon =
   '<svg width="100" height="125" viewBox="0 0 100 125" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 33L33 17" stroke="currentColor"/><path d="M33 33L17 17" stroke="currentColor"/></svg>'
 
 let lightbox: PhotoSwipeLightbox | null = null
+let galleryTitleClicksBound = false
+
+function initGalleryTitleClicks() {
+  if (galleryTitleClicksBound) return
+  galleryTitleClicksBound = true
+
+  document.addEventListener("click", (event) => {
+    const target = event.target
+    if (!(target instanceof Element)) return
+
+    const title = target.closest<HTMLAnchorElement>("[data-gallery-title]")
+    if (!title) return
+
+    const gallery = title.closest(".gallery")
+    const firstAnchor = gallery?.querySelector<HTMLAnchorElement>(".gallery-anchor")
+    if (!firstAnchor) return
+
+    event.preventDefault()
+    firstAnchor.click()
+  })
+}
 
 export function initLightbox() {
   lightbox?.destroy()
@@ -18,7 +40,7 @@ export function initLightbox() {
   lightbox = new PhotoSwipeLightbox({
     gallery: "[data-pswp]",
     children: "a[href]",
-    pswpModule: () => import("photoswipe"),
+    pswpModule: PhotoSwipe,
     paddingFn: (viewportSize) => ({
       top: 48,
       right: viewportSize.x > 480 ? 75 : 0,
@@ -49,21 +71,15 @@ export function initLightbox() {
     return itemData
   })
 
-  lightbox.init()
+  lightbox.addFilter("clickedIndex", (index, event) => {
+    const gallery = event.currentTarget
+    if (gallery instanceof HTMLElement && gallery.closest("[data-portfolio-dragged='true']")) {
+      return -1
+    }
 
-  document.querySelectorAll<HTMLElement>("[data-pswp]").forEach((gallery) => {
-    gallery.addEventListener("click", (event) => {
-      const target = event.target
-      if (!(target instanceof Element)) return
-      const anchor = target.closest<HTMLAnchorElement>("a[href]")
-      if (!anchor || !gallery.contains(anchor)) return
-
-      const anchors = [...gallery.querySelectorAll<HTMLAnchorElement>("a[href]")]
-      const index = anchors.indexOf(anchor)
-      if (index < 0) return
-
-      event.preventDefault()
-      lightbox?.loadAndOpen(index, { gallery }, { x: event.clientX, y: event.clientY })
-    })
+    return index
   })
+
+  lightbox.init()
+  initGalleryTitleClicks()
 }

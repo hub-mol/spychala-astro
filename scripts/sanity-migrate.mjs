@@ -37,7 +37,7 @@ if (!token && !DRY_RUN) exit("Brak SANITY_WRITE_TOKEN w .env")
 const client = createClient({
   projectId,
   dataset: process.env.PUBLIC_SANITY_DATASET ?? "production",
-  apiVersion: "2026-07-07",
+  apiVersion: process.env.PUBLIC_SANITY_API_VERSION ?? "2026-07-08",
   token,
   useCdn: false,
 })
@@ -133,17 +133,28 @@ for (const { slug, data } of await readYamlDir("oferta")) {
     order: data.order ?? 0,
     subtitle: data.subtitle,
     ctaLabel: data.ctaLabel,
-    cardImage: imageRef(await uploadImage(data.cardImage), data.cardImage),
-    ...(data.heroImage ? { heroImage: imageRef(await uploadImage(data.heroImage), data.heroImage) } : {}),
+    coverImage: imageRef(await uploadImage(data.cardImage), data.cardImage),
+    ...(data.heroImage ? { ctaImage: imageRef(await uploadImage(data.heroImage), data.heroImage) } : {}),
     examples,
     packages: (data.packages ?? []).map((p, i) => ({
       _type: "package",
       _key: `${slug}-${i}`,
       name: p.name,
       ...(p.price ? { price: p.price } : {}),
+      ...(p.span ? { span: p.span } : {}),
       items: p.items ?? [],
     })),
-    common: data.common,
+    detailsSections: data.common
+      ? [
+          {
+            _type: "detailsSection",
+            _key: `${slug}-details-0`,
+            title: data.common.title,
+            ...(data.common.span ? { span: data.common.span } : {}),
+            items: data.common.items ?? [],
+          },
+        ]
+      : [],
   })
 }
 

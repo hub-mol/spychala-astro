@@ -16,20 +16,22 @@ const steps = [
 
 <section id="proces" class="proces">
   <div class="proces-inner" data-list-reveal>
-    <h2 data-animate>Proces</h2>
+    <h2 data-animate-child>Proces</h2>
     <ol class="proces-list">
       {
         steps.map((step, i) => (
           <li class="proces-item">
-            <h3 class="proces-heading">
-              <span class="proces-number">{i + 1}</span>
-              {step}
-            </h3>
+            <div class="proces-item-child" data-animate-child>
+              <h3 class="proces-heading">
+                <span class="proces-number">{i + 1}</span>
+                {step}
+              </h3>
+            </div>
           </li>
         ))
       }
     </ol>
-    <div class="proces-aside" data-animate>
+    <div class="proces-aside" data-animate-child>
       <p class="proces-aside-text">
         Tworzę sesje fotograficzne w spokojnej, swobodnej atmosferze niezależnie od tego, czy jesteś w pojedynkę, z
         przyjaciółką, mamą czy całą ekipą. Obejrzyj moje relacje z poprzednich sesji na insta!
@@ -67,6 +69,10 @@ const steps = [
   }
   .proces-item:first-child {
     border-top: 1px solid var(--border);
+  }
+  .proces-item-child {
+    display: flex;
+    flex-direction: column;
   }
   .proces-heading {
     display: flex;

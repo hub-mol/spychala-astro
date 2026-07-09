@@ -9,6 +9,8 @@
     "check": "astro check",
     "format": "prettier --write .",
     "img": "node scripts/process-image.mjs",
+    "sanity:dev": "sanity dev",
+    "sanity:deploy": "sanity deploy",
     "sanity:migrate": "node scripts/sanity-migrate.mjs"
   },
   "dependencies": {

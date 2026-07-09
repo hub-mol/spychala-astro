@@ -22,12 +22,11 @@ const shots = [
 
 <section class="portfolio">
   <div class="portfolio-inner">
-    <Collage shots={shots}>
-      <a href="/portfolio" class="portfolio-head">
-        <h2>Portfolio</h2>
-        <Arrow big />
-      </a>
-    </Collage>
+    <Collage shots={shots} />
+    <a href="/portfolio" class="portfolio-head">
+      <h2>Portfolio</h2>
+      <Arrow big />
+    </a>
   </div>
 </section>
 
@@ -51,11 +50,7 @@ const shots = [
     gap: 0.5rem;
     padding: 0.5rem 1rem;
     color: var(--fg-strong);
+    user-select: none;
     transform: translate(-50%, -50%);
-  }
-  .portfolio-head h2 {
-    font-family: var(--ff-display);
-    font-size: var(--fs-h3);
-    line-height: 1.3;
   }
 </style>

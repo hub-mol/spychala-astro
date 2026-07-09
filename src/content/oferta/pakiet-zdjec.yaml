@@ -6,14 +6,16 @@ cardImage: oferta-pakiet
 heroImage: wiedzmy-01
 examples: [zagajnik-02, bagry-01, zagajnik-08, bagry-03, czaszka-08, film-portraits-01]
 packages:
-  - name: pakiet cztery pory roku
+  - name: Pakiet cztery pory roku
+    span: 3
     price: 1800zł za pakiet czterech sesji
     items:
       - To pakiet sesji w których możemy na każdym spotkaniu wykonać inny rodzaj sesji - portretowe, wizerunkowe, kobiece, rodzinne, w studiu lub plenerze.
       - Wszystkie cztery sesje z tego pakietu trwają do 60 minut
       - 10 obrobionych zdjęć z każdej sesji, które wybierzesz spośród wstępnie wyselekcjonowanych
 common:
-  title: "dla każdej sesji:"
+  title: dla każdej sesji
+  span: 3
   items:
     - Darmowa konsultacja przed sesją – pogadamy, doradzę, stworzymy moodboard.
     - Pomoc przy ułożeniu ciała i pozowaniu zgodnie z Twoimi potrzebami

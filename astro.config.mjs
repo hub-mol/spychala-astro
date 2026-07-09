@@ -5,6 +5,7 @@ import sanity from "@sanity/astro"
 import react from "@astrojs/react"
 
 const env = loadEnv(process.env.NODE_ENV ?? "production", process.cwd(), "")
+const sanityApiVersion = env.PUBLIC_SANITY_API_VERSION ?? "2026-07-08"
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,19 +25,22 @@ export default defineConfig({
 
   vite: {
     build: { cssCodeSplit: false },
+    optimizeDeps: { include: ["photoswipe", "photoswipe/lightbox"] },
   },
 
   server: { host: true, port: 3000 },
   trailingSlash: "never",
+  devToolbar: { enabled: false },
+  scopedStyleStrategy: "class",
   integrations: [
-    // Sanity (embedded Studio at /studio) only kicks in once
-    // PUBLIC_SANITY_PROJECT_ID is set — the site builds fine without it.
+    // Optional Studio preview at /studio. The production site still reads YAML
+    // until the CMS data source is intentionally switched on.
     ...(env.PUBLIC_SANITY_PROJECT_ID
       ? [
           sanity({
             projectId: env.PUBLIC_SANITY_PROJECT_ID,
             dataset: env.PUBLIC_SANITY_DATASET ?? "production",
-            apiVersion: "2026-07-07",
+            apiVersion: sanityApiVersion,
             useCdn: true,
             studioBasePath: "/studio",
           }),

@@ -69,13 +69,16 @@ const isHome = Astro.url.pathname === "/"
         requestAnimationFrame(() => {
           if (
             document.querySelector(
-              "[data-animate], [data-collage], [data-offer-reveal], [data-list-reveal], [data-heading-reveal], [data-portfolio-reveal], [data-compare]",
+              "[data-animate], [data-collage], [data-offer-reveal], [data-list-reveal], [data-heading-reveal], [data-portfolio-reveal]",
             )
           ) {
             import("../scripts/animations").then(({ initAnimations }) => initAnimations())
           }
           if (document.querySelector("[data-pswp]")) {
             import("../scripts/lightbox").then(({ initLightbox }) => initLightbox())
+          }
+          if (document.querySelector("[data-portfolio-view]")) {
+            import("../scripts/portfolio-view").then(({ initPortfolioView }) => initPortfolioView())
           }
         })
       }

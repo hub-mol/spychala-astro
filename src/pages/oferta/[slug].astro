@@ -4,6 +4,7 @@ import Page from "../../layouts/Page.astro"
 import Photo from "../../components/Photo.astro"
 import Collage from "../../components/Collage.astro"
 import Arrow from "../../components/Arrow.astro"
+import PackageList from "../../components/PackageList.astro"
 import Cta from "../../components/home/Cta.astro"
 import { assetImage } from "../../utils/asset-image"
 import { galleryImage } from "../../utils/gallery-image"
@@ -57,7 +58,7 @@ const shots = examples.flatMap((slug, i) => {
         <div class="paragraph-wrapper">
           <p data-animate>{subtitle}</p>
         </div>
-        <a href="/#kontakt" class="hero-cta" data-animate>
+        <a href="#kontakt" class="hero-cta" data-animate>
           <span>{ctaLabel}</span>
           <Arrow />
         </a>
@@ -73,50 +74,7 @@ const shots = examples.flatMap((slug, i) => {
     </div>
   </section>
 
-  <section id="pakiety" class="pakiety" data-compare>
-    <div class="pakiety-inner">
-      <div class="pakiety-layout">
-        <h2 class="pakiety-title" data-animate>Wybierz pakiet dla Ciebie</h2>
-        <ul class="pakiety-list" style={`--cols: ${Math.min(packages.length + 1, 3)}`} data-package-list>
-          {
-            packages.map((p) => (
-              <li
-                class:list={["pakiety-column", p.headingStyle === "large" && "is-heading-large"]}
-                style={p.span ? `grid-column: span ${p.span}` : undefined}
-              >
-                <ul>
-                  <li class="pakiety-head">
-                    <h3>{p.name}</h3>
-                  </li>
-                  {p.price && <li class="pakiety-item pakiety-price">{p.price}</li>}
-                  {p.items.map((item) => (
-                    <li class="pakiety-item">{item}</li>
-                  ))}
-                </ul>
-              </li>
-            ))
-          }
-          <li
-            class:list={["pakiety-column", common.headingStyle === "large" && "is-heading-large"]}
-            style={common.span ? `grid-column: span ${common.span}` : undefined}
-          >
-            <ul>
-              <li class="pakiety-head">
-                <h3>{common.title}</h3>
-              </li>
-              {common.items.map((item) => <li class="pakiety-item">{item}</li>)}
-            </ul>
-          </li>
-        </ul>
-        <div class="pakiety-cta" data-animate>
-          <a href="/#kontakt" class="pakiety-link">
-            <span>{ctaLabel}</span>
-            <Arrow />
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PackageList packages={packages} details={[common]} ctaLabel={ctaLabel} />
 
   <Cta />
 </Page>
@@ -124,7 +82,7 @@ const shots = examples.flatMap((slug, i) => {
 <style>
   /* ── Hero: faded photo behind a centered heading ─────────────────────── */
   .oferta-hero {
-    padding: var(--space-section) var(--space-page);
+    padding: var(--space-section) var(--space-page) 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -193,96 +151,33 @@ const shots = examples.flatMap((slug, i) => {
     top: 50%;
     left: 50%;
     z-index: 1;
+    pointer-events: none;
+    user-select: none;
     transform: translate(-50%, -50%);
-    font-family: var(--ff-display);
-    font-size: var(--fs-h3);
-    line-height: 1.3;
   }
   .przyklady-inner :global(.collage) {
     width: 100%;
   }
 
-  /* ── Pakiety ─────────────────────────────────────────────────────────── */
-  .pakiety {
-    padding: var(--space-section) var(--space-page);
-    border-top: var(--line) solid var(--border);
-  }
-  .pakiety-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
-    max-width: var(--mw);
-    margin-inline: auto;
-    text-align: center;
-  }
-  .pakiety-list {
-    display: grid;
-    grid-template-columns: repeat(var(--cols, 3), 1fr);
-    gap: 3rem;
-    justify-content: center;
-    align-items: start;
-    overflow: clip;
-  }
-  .pakiety-column {
-    min-width: 0;
-  }
-  .pakiety-head {
-    border-bottom: var(--line) solid var(--border);
-    padding-bottom: 0.5rem;
-  }
-  .pakiety-head h3 {
-    font-size: var(--fs-h4);
-    line-height: var(--lh-h4);
-  }
-  .pakiety-column.is-heading-large .pakiety-head h3 {
-    font-size: var(--fs-h3);
-    line-height: var(--lh-h3);
-  }
-  .pakiety-item {
-    border-bottom: var(--line) solid var(--border);
-    padding: 1rem 2rem;
-  }
-  .pakiety-price {
-    color: var(--fg-muted);
-  }
-  .pakiety-cta {
-    display: flex;
-    justify-content: center;
-    padding-top: var(--space-page);
-  }
-  .pakiety-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    font-family: var(--ff-display);
-    font-size: var(--fs-h4);
-    line-height: var(--lh-h4);
-    letter-spacing: var(--ls-heading);
-    color: var(--fg-strong);
-  }
-  .pakiety-link:hover {
-    color: var(--accent);
+  @media (--bp-tablet) {
+    .oferta-hero {
+      padding: 3rem 0 0;
+    }
+    .hero-component h1,
+    .hero-sub {
+      padding-inline: var(--space-page);
+    }
   }
 
-  @media (--bp-tablet) {
-    .pakiety-list {
-      gap: 2rem 1rem;
-    }
-    .pakiety-item {
-      padding: 1rem;
+  @media (--bp-mobile) {
+    .przyklady-inner :global(.collage) {
+      width: auto;
     }
   }
 
   @media (--bp-landscape) {
     .hero-fade {
       margin-bottom: -10rem;
-    }
-    .pakiety-list {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 3rem;
     }
   }
 </style>

@@ -6,12 +6,13 @@ import { createClient } from "@sanity/client"
 // The site is fully static, so every query here runs at build time.
 export const projectId = import.meta.env.PUBLIC_SANITY_PROJECT_ID as string | undefined
 export const dataset = (import.meta.env.PUBLIC_SANITY_DATASET as string | undefined) ?? "production"
+export const apiVersion = (import.meta.env.PUBLIC_SANITY_API_VERSION as string | undefined) ?? "2026-07-08"
 
 export const sanityConfigured = Boolean(projectId)
 
 export const sanityClient = createClient({
   projectId: projectId ?? "unconfigured",
   dataset,
-  apiVersion: "2026-07-07",
+  apiVersion,
   useCdn: true,
 })

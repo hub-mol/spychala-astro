@@ -5,35 +5,77 @@ import { galleryImage } from "../utils/gallery-image"
 interface Props {
   title: string
   images: string[]
+  view: "creative" | "ordered"
 }
 
-const { title, images } = Astro.props
+const { title, images, view } = Astro.props
 const resolved = images
   .map((slug) => ({ slug, img: galleryImage(slug) }))
   .filter((x): x is { slug: string; img: import("astro").ImageMetadata } => x.img !== null)
+const firstHref = resolved[0] ? `/images/p3/${resolved[0].slug}.avif` : "#"
 ---
 
 <li class="gallery" data-portfolio-reveal>
-  <a href="#" class="gallery-title">
-    <h2>{title}</h2>
-  </a>
-  <div class="gallery-scroll">
-    <div class="gallery-row" data-pswp>
-      {
-        resolved.map(({ slug, img }) => (
+  {
+    view === "ordered" && (
+      <a href={firstHref} class="gallery-title" data-gallery-title>
+        <h2>{title}</h2>
+      </a>
+    )
+  }
+  {
+    view === "ordered" ? (
+      <div class="gallery-scroll">
+        <div class="gallery-row" data-pswp>
+          {resolved.map(({ slug, img }, index) => (
+            <a
+              href={`/images/p3/${slug}.avif`}
+              class="gallery-anchor"
+              aria-label={`Otwórz zdjęcie ${index + 1} z serii ${title}`}
+              draggable="false"
+              data-pswp-width={img.width}
+              data-pswp-height={img.height}
+              data-pswp-srcset={`/images/p3/${slug}.avif ${img.width}w`}
+            >
+              <Image
+                class="gallery-img"
+                src={img}
+                alt=""
+                widths={[300, 600]}
+                sizes="40vw"
+                loading="lazy"
+                draggable="false"
+              />
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="gallery-stage" data-pswp>
+        {resolved.map(({ slug, img }, index) => (
           <a
             href={`/images/p3/${slug}.avif`}
             class="gallery-anchor"
+            aria-label={`Otwórz zdjęcie ${index + 1} z serii ${title}`}
+            draggable="false"
             data-pswp-width={img.width}
             data-pswp-height={img.height}
             data-pswp-srcset={`/images/p3/${slug}.avif ${img.width}w`}
           >
-            <Image class="gallery-img" src={img} alt="" widths={[300, 600]} sizes="40vw" loading="lazy" />
+            <Image
+              class="gallery-img"
+              src={img}
+              alt=""
+              widths={[300, 600]}
+              sizes="40vw"
+              loading="lazy"
+              draggable="false"
+            />
           </a>
-        ))
-      }
-    </div>
-  </div>
+        ))}
+      </div>
+    )
+  }
 </li>
 
 <style>
@@ -73,6 +115,9 @@ const resolved = images
     gap: 0.5rem;
     height: 12rem;
     width: max-content;
+  }
+  .gallery-stage {
+    height: 1px;
   }
   .gallery-anchor {
     flex: none;

@@ -24,7 +24,8 @@ packages:
       - 12 obrobionych zdjęć, które wybierzesz spośród wstępnie wyselekcjonowanych
       - 12 wydruków w formacie 10×15 + 2 w formacie 13x18
 common:
-  title: "dla każdej sesji:"
+  title: dla każdej sesji
+  span: 3
   items:
     - Darmowa konsultacja przed sesją – pogadamy, doradzę, stworzymy moodboard.
     - Pomoc przy ustawieniu Twojego pupila – na spokojnie i w zgodzie z jego temperamentem.

@@ -6,7 +6,7 @@ gsap.registerPlugin(ScrollTrigger)
 type Targets = NodeListOf<Element> | Element[]
 
 const isReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches
-const isMobile = () => matchMedia("(max-width: 479px)").matches
+const isTablet = () => matchMedia("(max-width: 991px)").matches
 
 function fade(els: Targets, y = 60, vars: gsap.TweenVars = {}) {
   if (!els.length) return
@@ -50,6 +50,23 @@ function offerCardsReveal(cards: Element[]) {
         start + 0.06,
       )
     }
+  })
+}
+
+function listChildrenReveal(el: Element) {
+  const rows = [...el.querySelectorAll(":scope .proces-item, :scope .faq-item")]
+  if (!rows.length) return
+
+  const tl = gsap.timeline()
+  rows.forEach((row, index) => {
+    const children = [...row.querySelectorAll(":scope > [data-animate-child]")]
+    if (!children.length) return
+    tl.fromTo(
+      children,
+      { autoAlpha: 0, y: 60 },
+      { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.03, ease: "power2.out" },
+      index * 0.06,
+    )
   })
 }
 
@@ -103,12 +120,13 @@ function initFloatingImages() {
     const anchors = [...section.querySelectorAll<HTMLElement>("[data-collage-item]")]
     if (!anchors.length) return
 
-    if (isMobile()) {
+    if (isTablet()) {
       anchors.forEach((anchor) => {
+        const px = parseFloat(anchor.dataset.px ?? "0") || 0
         const py = parseFloat(anchor.dataset.py ?? "0") || 0
         gsap.to(anchor, {
-          y: () => 2.8 * py + "lvh",
-          x: () => 0.9 * py + "lvh",
+          x: () => 0.45 * px + "lvh",
+          y: () => 1.2 * py + "lvh",
           ease: "none",
           scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: true },
         })
@@ -127,7 +145,8 @@ function initFloatingImages() {
       })
     }
 
-    const headingLink = section.querySelector(".portfolio-head")
+    const headingLink =
+      section.querySelector(".portfolio-head") ?? section.parentElement?.querySelector(".portfolio-head")
     if (headingLink) {
       hover(
         headingLink,
@@ -166,44 +185,38 @@ const handlers = {
     imageClip(el.querySelector(".overflow-clip"))
   },
   cta(el: Element) {
-    fade(el.querySelectorAll("[data-animate], img"))
-    imageClip(el.querySelector(".overflow-clip"))
+    fade(el.querySelectorAll("[data-animate]"))
+    imageClip(el.querySelector(".photo"))
   },
   oferta(el: Element) {
     fade(el.querySelectorAll("[data-animate]:not(.card-foot)"))
     offerCardsReveal([...el.querySelectorAll(".card")])
   },
   list(el: Element) {
-    fade(el.querySelectorAll("ul li, ol li, [data-animate]"))
+    listChildrenReveal(el)
+    fade(el.querySelectorAll(":scope > [data-animate-child]"))
   },
   heading(el: Element) {
     fade(el.querySelectorAll("h1, h2, h3, h4, h5"))
   },
   portfolio(el: Element) {
-    fade(el.querySelectorAll(".portfolio-head, [data-collage-item]"))
+    const head = el.querySelector(".portfolio-head") ?? el.parentElement?.querySelector(".portfolio-head")
+    fade([...el.querySelectorAll("[data-collage-item]"), ...(head ? [head] : [])], 60, { duration: 0.9, stagger: 0.1 })
   },
   przyklady(el: Element) {
-    fade(el.querySelectorAll(".gallery-title, .gallery-anchor"))
+    fade(el.querySelectorAll(".gallery-title"), -10)
+    fade(el.querySelectorAll(".gallery-anchor"))
   },
-}
-
-function runHandlers(...fns: Array<(el: Element) => void>) {
-  return (el: Element) => fns.forEach((fn) => fn(el))
 }
 
 function initReveals() {
   onceInView("[data-offer-reveal]", handlers.oferta, 0.1)
   onceInView("[data-review-reveal]", handlers.opinia)
   onceInView("[data-heading-reveal]", handlers.heading, 0.1)
-  onceInView("[data-list-reveal]", runHandlers(handlers.list, handlers.heading))
+  onceInView("[data-list-reveal]", handlers.list)
   onceInView("[data-cta]", handlers.cta, 0.1)
   onceInView("[data-portfolio-reveal]", handlers.przyklady)
   onceInView("[data-collage]", handlers.portfolio)
-  onceInView("[data-package-list]", handlers.list, 0.1)
-
-  onceInView("[data-compare]", (el) => {
-    fade(el.querySelectorAll("h2, .pakiety-cta"))
-  })
 }
 
 export function initAnimations() {

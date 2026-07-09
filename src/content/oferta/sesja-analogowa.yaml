@@ -18,13 +18,14 @@ packages:
       - kadr kwadratowy średnioformatowy 60x60mm
       - sesja 60-90 minut
       - do 30 zdjęć w wyższej jakości, także do druku
-  - name: "dodatki do sesji analogowej:"
+  - name: dodatki
     items:
       - Dodatkowa rolka filmu – 200zł/rolka
       - Odbitka na barycie – 100zł/rolka
       - Odbitka na papierze barytowym możliwa do wykonania ze zdjęcia wykonanego na filmie czarno białym.
 common:
-  title: "dla każdej sesji analogowej:"
+  title: dla każdej sesji analogowej
+  span: 3
   items:
     - Wspólny wybór filmu pasującego do Twojej koncepcji
     - Używam profesjonalnych filmów typu Kodak Portra, Ektar, Cinestill, Lomography lub Ilford

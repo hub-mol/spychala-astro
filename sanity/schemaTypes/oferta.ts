@@ -1,10 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
 
-/**
- * Offer subpage (/oferta/<slug>) — one document per session type. Successor
- * of src/content/oferta/*.yaml, same shape: hero copy, card image, example
- * photos, pricing packages and the shared "dla każdej sesji" block.
- */
 export const oferta = defineType({
   name: "oferta",
   title: "Oferta",
@@ -43,18 +38,18 @@ export const oferta = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "cardImage",
-      title: "Zdjęcie na karcie",
+      name: "coverImage",
+      title: "Zdjęcie główne",
       type: "image",
       options: { hotspot: true, metadata: ["lqip", "palette"] },
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: "heroImage",
-      title: "Zdjęcie w hero podstrony",
+      name: "ctaImage",
+      title: "Zdjęcie CTA",
       type: "image",
       options: { hotspot: true, metadata: ["lqip", "palette"] },
-      validation: (rule) => rule.required(),
+      description: "Opcjonalne zdjęcie do sekcji CTA dla tej oferty.",
     }),
     defineField({
       name: "examples",
@@ -96,6 +91,13 @@ export const oferta = defineType({
               type: "string",
             }),
             defineField({
+              name: "span",
+              title: "Szerokość kolumny",
+              type: "number",
+              initialValue: 1,
+              validation: (rule) => rule.integer().min(1).max(3),
+            }),
+            defineField({
               name: "items",
               title: "Zawartość",
               type: "array",
@@ -110,22 +112,39 @@ export const oferta = defineType({
       validation: (rule) => rule.min(1),
     }),
     defineField({
-      name: "common",
-      title: "Dla każdej sesji",
-      type: "object",
-      fields: [
-        defineField({
-          name: "title",
-          title: "Tytuł",
-          type: "string",
-          validation: (rule) => rule.required(),
-        }),
-        defineField({
-          name: "items",
-          title: "Punkty",
-          type: "array",
-          of: [defineArrayMember({ type: "string" })],
-          validation: (rule) => rule.min(1),
+      name: "detailsSections",
+      title: "Sekcje informacji",
+      type: "array",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "detailsSection",
+          title: "Sekcja informacji",
+          fields: [
+            defineField({
+              name: "title",
+              title: "Tytuł",
+              type: "string",
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: "span",
+              title: "Szerokość kolumny",
+              type: "number",
+              initialValue: 1,
+              validation: (rule) => rule.integer().min(1).max(3),
+            }),
+            defineField({
+              name: "items",
+              title: "Punkty",
+              type: "array",
+              of: [defineArrayMember({ type: "string" })],
+              validation: (rule) => rule.min(1),
+            }),
+          ],
+          preview: {
+            select: { title: "title" },
+          },
         }),
       ],
     }),
@@ -138,6 +157,6 @@ export const oferta = defineType({
     },
   ],
   preview: {
-    select: { title: "title", media: "cardImage" },
+    select: { title: "title", media: "coverImage" },
   },
 })

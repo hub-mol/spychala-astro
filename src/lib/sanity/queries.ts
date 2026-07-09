@@ -40,11 +40,11 @@ export const ofertaQuery = groq`
     order,
     subtitle,
     ctaLabel,
-    cardImage { ${imageProjection} },
-    heroImage { ${imageProjection} },
+    coverImage { ${imageProjection} },
+    ctaImage { ${imageProjection} },
     examples[]{ ${imageProjection} },
-    packages[]{ _key, name, price, items },
-    common { title, items }
+    packages[]{ _key, name, price, span, items },
+    detailsSections[]{ _key, title, span, items }
   }
 `
 
@@ -81,11 +81,26 @@ export interface Oferta {
   order: number
   subtitle: string
   ctaLabel: string
-  cardImage: SanityImage
-  heroImage?: SanityImage
+  coverImage: SanityImage
+  ctaImage?: SanityImage
   examples: SanityImage[]
-  packages: { _key: string; name: string; price?: string; items: string[] }[]
-  common: { title: string; items: string[] }
+  packages: PackageColumn[]
+  detailsSections: DetailsSection[]
+}
+
+export interface PackageColumn {
+  _key: string
+  name: string
+  price?: string
+  span?: number
+  items: string[]
+}
+
+export interface DetailsSection {
+  _key: string
+  title: string
+  span?: number
+  items: string[]
 }
 
 export const getPhotoSeries = () => sanityClient.fetch<PhotoSeries[]>(photoSeriesQuery)

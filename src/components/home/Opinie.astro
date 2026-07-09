@@ -32,7 +32,7 @@ const reviews = [
           <li class:list={["review", i === reviews.length - 1 && "is-last"]} data-review-reveal>
             <figure class="review-text">
               <figcaption data-animate>{review.name}</figcaption>
-              <blockquote class="heading-h4 heading-style-h4" data-animate>
+              <blockquote class="heading-style-h4" data-animate>
                 {review.text}
               </blockquote>
             </figure>
@@ -103,6 +103,22 @@ const reviews = [
     }
     .review-photo {
       grid-column: auto;
+    }
+  }
+
+  @media (--bp-landscape) {
+    .review {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .review-photo {
+      aspect-ratio: 3 / 2;
+    }
+  }
+
+  @media (--bp-mobile) {
+    .review-photo {
+      aspect-ratio: 1 / 1;
     }
   }
 </style>

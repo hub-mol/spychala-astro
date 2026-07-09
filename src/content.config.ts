@@ -1,10 +1,12 @@
-import { defineCollection, z } from "astro:content"
+import { defineCollection } from "astro:content"
 import { glob } from "astro/loaders"
+import { z } from "astro/zod"
 
 /**
  * Portfolio galleries — one YAML file per session/theme. `images` is a list of
  * slugs resolved against src/assets/gallery (see utils/gallery-image.ts).
- * Shaped so a visual CMS (Keystatic) can be layered on later without changes.
+ * Sanity will replace this collection later; for now YAML remains the source
+ * of truth for the static site.
  */
 const galleries = defineCollection({
   loader: glob({ base: "./src/content/galleries", pattern: "**/*.{yaml,yml}" }),
@@ -17,8 +19,8 @@ const galleries = defineCollection({
 
 /**
  * Offer subpages (/oferta/<slug>). Each = a session type with hero copy, a
- * gallery of example slugs, and pricing packages. `common` is the shared
- * "for every session" block shown under the packages.
+ * gallery of example slugs, and pricing packages. `common` is the legacy YAML
+ * name for the shared "for every session" block shown under the packages.
  */
 const oferta = defineCollection({
   loader: glob({ base: "./src/content/oferta", pattern: "**/*.{yaml,yml}" }),
@@ -38,7 +40,6 @@ const oferta = defineCollection({
           name: z.string(),
           price: z.string().optional(),
           span: z.number().int().min(1).max(3).optional(),
-          headingStyle: z.enum(["default", "large"]).default("default"),
           items: z.array(z.string()).default([]),
         }),
       )
@@ -46,7 +47,6 @@ const oferta = defineCollection({
     common: z.object({
       title: z.string(),
       span: z.number().int().min(1).max(3).optional(),
-      headingStyle: z.enum(["default", "large"]).default("default"),
       items: z.array(z.string()).min(1),
     }),
   }),

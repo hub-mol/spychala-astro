@@ -1,8 +1,8 @@
 ---
 import { getCollection } from "astro:content"
 import Page from "../layouts/Page.astro"
-import Gallery from "../components/Gallery.astro"
-import Cta from "../components/home/Cta.astro"
+import PortfolioGallery from "../components/PortfolioGallery.astro"
+import PortfolioViewbar from "../components/PortfolioViewbar.astro"
 
 const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order - b.data.order)
 ---
@@ -11,35 +11,6 @@ const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order
   title="Portfolio"
   description="Portfolio fotograficzne Pauliny Spychały — portrety, sesje analogowe i kreatywne z Łodzi."
 >
-  <section class="portfolio-page">
-    <h1 class="sr-only">Portfolio</h1>
-    <ul class="portfolio-list">
-      {galleries.map((g) => <Gallery title={g.data.title} images={g.data.images} />)}
-    </ul>
-  </section>
-  <Cta noImage />
+  <PortfolioViewbar active="creative" />
+  <PortfolioGallery view="creative" galleries={galleries} />
 </Page>
-
-<style>
-  .portfolio-page {
-    padding: var(--space-section) 0;
-  }
-  .sr-only {
-    position: absolute !important;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    white-space: nowrap;
-    clip: rect(0, 0, 0, 0);
-    clip-path: inset(50%);
-    border: 0;
-  }
-  .portfolio-list {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-section);
-    margin-inline: auto;
-  }
-</style>

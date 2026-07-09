@@ -25,3 +25,7 @@
 .pswp__button--close {
   margin-right: 0;
 }
+
+.pswp__counter {
+  text-shadow: none;
+}
