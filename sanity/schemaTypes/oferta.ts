@@ -1,5 +1,36 @@
 import { defineArrayMember, defineField, defineType } from "sanity"
 
+const spanField = () =>
+  defineField({
+    name: "span",
+    title: "Szerokość w tabeli",
+    type: "number",
+    initialValue: 1,
+    options: {
+      list: [
+        { title: "1 kolumna", value: 1 },
+        { title: "2 kolumny", value: 2 },
+        { title: "3 kolumny", value: 3 },
+      ],
+      layout: "radio",
+    },
+    validation: (rule) => rule.required().integer().min(1).max(3),
+  })
+
+const rowsField = (title = "Wiersze tabeli") =>
+  defineField({
+    name: "items",
+    title,
+    type: "array",
+    of: [
+      defineArrayMember({
+        type: "string",
+        title: "Wiersz",
+      }),
+    ],
+    validation: (rule) => rule.min(1),
+  })
+
 export const oferta = defineType({
   name: "oferta",
   title: "Oferta",
@@ -71,41 +102,45 @@ export const oferta = defineType({
     }),
     defineField({
       name: "packages",
-      title: "Pakiety",
+      title: "Tabela pakietów",
+      description: "Kolumny tabeli cenowej. Każdy pakiet ma nagłówek, opcjonalną cenę i listę wierszy.",
       type: "array",
       of: [
         defineArrayMember({
           type: "object",
           name: "package",
-          title: "Pakiet",
+          title: "Kolumna pakietu",
           fields: [
             defineField({
               name: "name",
-              title: "Nazwa",
+              title: "Nagłówek kolumny",
               type: "string",
               validation: (rule) => rule.required(),
             }),
             defineField({
               name: "price",
-              title: "Cena",
+              title: "Cena / wyróżniony wiersz",
               type: "string",
+              description: "Np. „od 550zł studio lub plener”. Wyświetla się pod nagłówkiem kolumny.",
             }),
-            defineField({
-              name: "span",
-              title: "Szerokość kolumny",
-              type: "number",
-              initialValue: 1,
-              validation: (rule) => rule.integer().min(1).max(3),
-            }),
-            defineField({
-              name: "items",
-              title: "Zawartość",
-              type: "array",
-              of: [defineArrayMember({ type: "string" })],
-            }),
+            spanField(),
+            rowsField(),
           ],
           preview: {
-            select: { title: "name", subtitle: "price" },
+            select: { title: "name", price: "price", items: "items", span: "span" },
+            prepare({ title, price, items, span }) {
+              const rows = Array.isArray(items) ? items.length : 0
+              const parts = [
+                price,
+                `${rows} wiersz${rows === 1 ? "" : "e"}`,
+                span && span > 1 ? `span ${span}` : "",
+              ].filter(Boolean)
+
+              return {
+                title,
+                subtitle: parts.join(" · "),
+              }
+            },
           },
         }),
       ],
@@ -113,37 +148,34 @@ export const oferta = defineType({
     }),
     defineField({
       name: "detailsSections",
-      title: "Sekcje informacji",
+      title: "Bloki pod tabelą",
+      description: "Dodatkowe kolumny lub pełnoszerokie bloki, np. „dla każdej sesji”.",
       type: "array",
       of: [
         defineArrayMember({
           type: "object",
           name: "detailsSection",
-          title: "Sekcja informacji",
+          title: "Blok informacji",
           fields: [
             defineField({
               name: "title",
-              title: "Tytuł",
+              title: "Nagłówek",
               type: "string",
               validation: (rule) => rule.required(),
             }),
-            defineField({
-              name: "span",
-              title: "Szerokość kolumny",
-              type: "number",
-              initialValue: 1,
-              validation: (rule) => rule.integer().min(1).max(3),
-            }),
-            defineField({
-              name: "items",
-              title: "Punkty",
-              type: "array",
-              of: [defineArrayMember({ type: "string" })],
-              validation: (rule) => rule.min(1),
-            }),
+            spanField(),
+            rowsField("Punkty"),
           ],
           preview: {
-            select: { title: "title" },
+            select: { title: "title", items: "items", span: "span" },
+            prepare({ title, items, span }) {
+              const rows = Array.isArray(items) ? items.length : 0
+
+              return {
+                title,
+                subtitle: `${rows} punkt${rows === 1 ? "" : "y"}${span && span > 1 ? ` · span ${span}` : ""}`,
+              }
+            },
           },
         }),
       ],

@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content"
 import Page from "../layouts/Page.astro"
-import PortfolioCreativeFast from "../components/PortfolioCreativeFast.astro"
+import PortfolioCreative from "../components/PortfolioCreative.astro"
 import PortfolioViewbar from "../components/PortfolioViewbar.astro"
 
 const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order - b.data.order)
@@ -12,5 +12,5 @@ const galleries = (await getCollection("galleries")).sort((a, b) => a.data.order
   description="Portfolio fotograficzne Pauliny Spychały — portrety, sesje analogowe i kreatywne z Łodzi."
 >
   <PortfolioViewbar active="creative" />
-  <PortfolioCreativeFast galleries={galleries} />
+  <PortfolioCreative galleries={galleries} />
 </Page>

@@ -36,6 +36,10 @@ const shots = examples.flatMap((slug, i) => {
   if (!img || !slot) return []
   return [{ ...slot, img, full: `/images/p3/${slug}.avif`, w: img.width, h: img.height }]
 })
+const packageColumns = [
+  ...packages.map(({ name, ...column }) => ({ ...column, title: name })),
+  { ...common, title: common.title },
+]
 ---
 
 <Page title={title} description={subtitle}>
@@ -74,7 +78,7 @@ const shots = examples.flatMap((slug, i) => {
     </div>
   </section>
 
-  <PackageList packages={packages} details={[common]} ctaLabel={ctaLabel} />
+  <PackageList columns={packageColumns} ctaLabel={ctaLabel} />
 
   <Cta />
 </Page>

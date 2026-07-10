@@ -29,11 +29,11 @@ function round1(value: number) {
 }
 
 function world(page: HTMLElement) {
-  return page.querySelector<HTMLElement>("[data-portfolio-fast-world]")
+  return page.querySelector<HTMLElement>("[data-portfolio-creative-world]")
 }
 
 function layers(page: HTMLElement) {
-  return [...page.querySelectorAll<HTMLElement>("[data-portfolio-fast-layer]")]
+  return [...page.querySelectorAll<HTMLElement>("[data-portfolio-creative-layer]")]
 }
 
 function panBounds(page: HTMLElement) {
@@ -115,7 +115,7 @@ function creativeCells(columns: number, rows: number, count: number) {
 }
 
 function positionCreativeItems(page: HTMLElement) {
-  const anchors = [...page.querySelectorAll<HTMLElement>("[data-portfolio-fast-item]")]
+  const anchors = [...page.querySelectorAll<HTMLElement>("[data-portfolio-creative-item]")]
   const stage = world(page)
   if (!stage || anchors.length === 0) return
 
@@ -152,8 +152,8 @@ function easeOutCubic(value: number) {
   return 1 - Math.pow(1 - value, 3)
 }
 
-export function initPortfolioViewFast() {
-  const page = document.querySelector<HTMLElement>("[data-portfolio-fast]")
+export function initPortfolioCreative() {
+  const page = document.querySelector<HTMLElement>("[data-portfolio-creative]")
   if (!page) return
 
   let panX = 0

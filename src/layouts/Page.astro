@@ -80,8 +80,8 @@ const isHome = Astro.url.pathname === "/"
           if (document.querySelector("[data-portfolio-view]")) {
             import("../scripts/portfolio-view").then(({ initPortfolioView }) => initPortfolioView())
           }
-          if (document.querySelector("[data-portfolio-fast]")) {
-            import("../scripts/portfolio-view-fast").then(({ initPortfolioViewFast }) => initPortfolioViewFast())
+          if (document.querySelector("[data-portfolio-creative]")) {
+            import("../scripts/portfolio-creative").then(({ initPortfolioCreative }) => initPortfolioCreative())
           }
         })
       }

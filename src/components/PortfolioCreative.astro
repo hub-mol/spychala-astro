@@ -18,28 +18,30 @@ const items = galleries
     })),
   )
   .filter((item): item is { slug: string; title: string; img: import("astro").ImageMetadata } => item.img !== null)
+  .map((item, index) => ({ ...item, index }))
 ---
 
-<section class="portfolio-fast" data-portfolio-fast data-pswp>
-  <div class="portfolio-fast-world" data-portfolio-fast-world>
+<section class="portfolio-creative" data-portfolio-creative data-portfolio-reveal data-pswp>
+  <div class="portfolio-creative-world" data-portfolio-creative-world>
     {
       layers.map((depth, layerIndex) => (
-        <div class="portfolio-fast-layer" data-portfolio-fast-layer data-depth={depth}>
+        <div class="portfolio-creative-layer" data-portfolio-creative-layer data-depth={depth}>
           {items
-            .filter((_, index) => index % layers.length === layerIndex)
-            .map(({ slug, title, img }, index) => (
+            .filter(({ index }) => index % layers.length === layerIndex)
+            .map(({ slug, title, img, index }) => (
               <a
                 href={`/images/p3/${slug}.avif`}
-                class="portfolio-fast-anchor"
+                class="portfolio-creative-anchor"
                 aria-label={`Otwórz zdjęcie ${index + 1} z serii ${title}`}
                 draggable="false"
-                data-portfolio-fast-item
+                data-portfolio-creative-item
+                data-portfolio-order={index}
                 data-pswp-width={img.width}
                 data-pswp-height={img.height}
                 data-pswp-srcset={`/images/p3/${slug}.avif ${img.width}w`}
               >
                 <Image
-                  class="portfolio-fast-img"
+                  class="portfolio-creative-img"
                   src={img}
                   alt=""
                   widths={[180, 300, 450, 600]}
@@ -56,7 +58,7 @@ const items = galleries
 </section>
 
 <style>
-  .portfolio-fast {
+  .portfolio-creative {
     width: 100vw;
     height: calc(-2px - 9rem + 100svh);
     min-height: 15rem;
@@ -65,19 +67,19 @@ const items = galleries
     touch-action: none;
     user-select: none;
   }
-  .portfolio-fast-world {
+  .portfolio-creative-world {
     position: relative;
     width: 84rem;
     height: 128rem;
   }
-  .portfolio-fast-layer {
+  .portfolio-creative-layer {
     position: absolute;
     inset: 0;
     pointer-events: none;
     transform: translate3d(0, 0, 0);
     will-change: transform;
   }
-  .portfolio-fast-anchor {
+  .portfolio-creative-anchor {
     position: absolute;
     left: var(--portfolio-x, 50%);
     top: var(--portfolio-y, 50%);
@@ -89,7 +91,7 @@ const items = galleries
     pointer-events: auto;
     transform: translate(-50%, -50%) scale(var(--portfolio-scale, 1));
   }
-  .portfolio-fast-img {
+  .portfolio-creative-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -97,21 +99,21 @@ const items = galleries
   }
 
   @media (min-width: 480px) {
-    .portfolio-fast-world {
+    .portfolio-creative-world {
       width: 128rem;
       height: 128rem;
     }
   }
   @media (--bp-tablet) {
-    .portfolio-fast {
+    .portfolio-creative {
       cursor: grab;
     }
-    .portfolio-fast.is-dragging {
+    .portfolio-creative.is-dragging {
       cursor: grabbing;
     }
   }
   @media (min-width: 992px) {
-    .portfolio-fast-world {
+    .portfolio-creative-world {
       width: 192rem;
       height: 96rem;
     }

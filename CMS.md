@@ -50,8 +50,22 @@ Pola:
 - `coverImage` - glowne zdjecie dla oferty
 - `ctaImage` - opcjonalne zdjecie do CTA
 - `examples` - przykladowe zdjecia
-- `packages` - pakiety cenowe
-- `detailsSections` - dodatkowe sekcje informacji, np. "Dla kazdej sesji"
+- `packages` - tabela pakietow cenowych
+- `detailsSections` - bloki pod tabela, np. "Dla kazdej sesji"
+
+#### Tabela pakietow
+
+CMS traktuje pakiety jako kolumny tabeli:
+
+- `name` - naglowek kolumny, np. `mini`, `standard`, `super`
+- `price` - opcjonalny wyrozniony wiersz pod naglowkiem
+- `span` - szerokosc kolumny w layoucie: 1, 2 albo 3 kolumny
+- `items` - kolejne wiersze tabeli
+
+Bloki `detailsSections` maja ten sam ksztalt wizualny, ale uzywaja pola `title`
+zamiast `name`. To celowe: w Studio edytor widzi osobno pakiety sprzedazowe i
+dodatkowe informacje typu "dla kazdej sesji", a frontend moze je pozniej
+zlozyc w jedna liste kolumn.
 
 ## Hotspot i crop
 

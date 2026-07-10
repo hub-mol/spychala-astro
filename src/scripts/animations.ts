@@ -17,6 +17,11 @@ function fade(els: Targets, y = 60, vars: gsap.TweenVars = {}) {
   )
 }
 
+function fadeOpacity(els: Targets, vars: gsap.TweenVars = {}) {
+  if (!els.length) return
+  gsap.fromTo(els, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, stagger: 0.06, ease: "power2.out", ...vars })
+}
+
 function imageClip(els: Targets | Element | null, stagger = 0) {
   if (!els) return
   const targets = "length" in els ? els : [els]
@@ -204,6 +209,13 @@ const handlers = {
     fade([...el.querySelectorAll("[data-collage-item]"), ...(head ? [head] : [])], 60, { duration: 0.9, stagger: 0.1 })
   },
   przyklady(el: Element) {
+    const creativeLayers = [...el.querySelectorAll<HTMLElement>(".portfolio-creative-layer")]
+
+    if (creativeLayers.length) {
+      fadeOpacity(creativeLayers, { duration: 0.7, stagger: 0.14 })
+      return
+    }
+
     fade(el.querySelectorAll(".gallery-title"), -10)
     fade(el.querySelectorAll(".gallery-anchor"))
   },

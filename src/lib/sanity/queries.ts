@@ -84,21 +84,15 @@ export interface Oferta {
   coverImage: SanityImage
   ctaImage?: SanityImage
   examples: SanityImage[]
-  packages: PackageColumn[]
-  detailsSections: DetailsSection[]
+  packages: OfertaTableColumn[]
+  detailsSections: OfertaTableColumn[]
 }
 
-export interface PackageColumn {
+export interface OfertaTableColumn {
   _key: string
-  name: string
+  title?: string
+  name?: string
   price?: string
-  span?: number
-  items: string[]
-}
-
-export interface DetailsSection {
-  _key: string
-  title: string
   span?: number
   items: string[]
 }
